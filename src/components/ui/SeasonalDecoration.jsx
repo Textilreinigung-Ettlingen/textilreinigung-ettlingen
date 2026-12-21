@@ -52,9 +52,9 @@ export default function SeasonalDecoration() {
 
   return (
     <div className="seasonal-hero" data-season={season} aria-hidden="true">
+      <ChristmasGreeting key={season} season={season} />
       {season === 'christmas' && (
         <>
-          <ChristmasGreeting />
           <div className="seasonal-hero__snow">
             {flakes.map((style, index) => <i key={index} style={style} />)}
           </div>

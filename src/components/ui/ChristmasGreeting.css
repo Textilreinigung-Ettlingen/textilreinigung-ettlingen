@@ -135,3 +135,11 @@
 @media print {
   .christmas-greeting { display: none; }
 }
+
+.christmas-greeting[data-greeting='new-year'] .christmas-greeting__flakes i {
+  color: #dfc28b;
+}
+
+.christmas-greeting[data-greeting='new-year'] .christmas-greeting__flakes i:empty {
+  background: #dfc28b;
+}
