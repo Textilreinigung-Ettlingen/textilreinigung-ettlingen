@@ -25,7 +25,17 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.style.overflow = menuOpen ? 'hidden' : ''
+    if (!menuOpen) return undefined
+    const root = document.documentElement
+    const previousOverflow = root.style.overflow
+    root.style.overflow = 'hidden'
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = (event) => { if (event.matches) setMenuOpen(false) }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => {
+      root.style.overflow = previousOverflow
+      desktop.removeEventListener('change', closeOnDesktop)
+    }
   }, [menuOpen])
 
   useEffect(() => {
@@ -147,6 +157,7 @@ export default function Header() {
           type="button"
           aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((v) => !v)}
           className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors lg:hidden"
         >
@@ -161,11 +172,13 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            style={{ top: headerHeight || undefined }}
-            className="fixed inset-x-0 bottom-0 top-20 z-40 bg-ink lg:hidden"
+            id="mobile-navigation"
+            data-lenis-prevent
+            style={{ height: `calc(100dvh - ${headerHeight || 80}px)` }}
+            className="absolute inset-x-0 top-full z-40 h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain bg-ink [touch-action:pan-y] lg:hidden"
           >
-            <div className="container-premium flex h-full flex-col justify-between py-10">
-              <nav className="flex flex-col gap-2">
+            <div className="container-premium flex min-h-full flex-col justify-between gap-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-10">
+              <nav className="flex shrink-0 flex-col gap-1 sm:gap-2">
                 {navLinks.map((link, i) => (
                   <motion.div
                     key={link.to}
@@ -176,14 +189,14 @@ export default function Header() {
                     <Link
                       to={link.to}
                       onClick={() => setMenuOpen(false)}
-                      className="block border-b border-cream/10 py-4 font-display text-3xl font-medium text-cream"
+                      className="block border-b border-cream/10 py-3 font-display text-2xl font-medium text-cream sm:py-4 sm:text-3xl"
                     >
                       {link.label}
                     </Link>
                   </motion.div>
                 ))}
               </nav>
-              <div className="flex flex-col gap-4">
+              <div className="flex shrink-0 flex-col gap-4">
                 <a href={telHref} className="btn-primary w-full">
                   <Phone className="h-4 w-4" /> {business.phoneDisplay}
                 </a>
