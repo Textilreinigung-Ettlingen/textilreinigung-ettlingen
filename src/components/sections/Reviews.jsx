@@ -10,7 +10,7 @@ export default function Reviews() {
         <SectionHeading
           eyebrow="Vertrauen"
           title="Was uns antreibt — und wo Sie es nachlesen können."
-          subtitle="Statt Zitate zu erfinden, sagen wir Ihnen lieber, wofür wir stehen. Was andere über uns sagen, lesen Sie ungefiltert bei Google."
+          subtitle="Persönliche Beratung, sorgfältige Pflege und transparente Preise. Lesen Sie die Erfahrungen unserer Kundinnen und Kunden direkt bei Google."
           align="center"
           className="mx-auto"
         />
@@ -33,7 +33,8 @@ export default function Reviews() {
           ))}
         </div>
 
-        <Reveal delay={0.3} className="mt-12 flex justify-center">
+        <Reveal delay={0.3} className="mt-12 flex flex-col items-center gap-3">
+          <p className="text-center text-cream/80"><strong className="font-medium text-gold-light">4,7 von 5 Sternen</strong> aus 24 Google-Bewertungen <span className="text-xs text-cream/60">(Stand 22.12.2026)</span></p>
           <a href={googleReviewUrl} target="_blank" rel="noreferrer" className="btn-primary">
             <Star className="h-4 w-4" strokeWidth={2} />
             Echte Google Bewertungen ansehen

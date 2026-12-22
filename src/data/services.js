@@ -31,6 +31,7 @@ export const services = [
       'Orient- und Wollteppiche mit Abholung und Lieferung. Tiefenreinigung, die Farben und Fasern erhält statt strapaziert.',
     from: 'auf Anfrage',
     icon: 'rug',
+    href: '/teppichreinigung',
   },
   {
     id: 'schaden',

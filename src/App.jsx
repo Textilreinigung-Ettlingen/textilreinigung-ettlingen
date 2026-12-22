@@ -12,6 +12,8 @@ import Brautkleid from './pages/Brautkleid'
 import Hemdenservice from './pages/Hemdenservice'
 import Firmenkunden from './pages/Firmenkunden'
 import Kontakt from './pages/Kontakt'
+import Teppichreinigung from './pages/Teppichreinigung'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   useSmoothScroll()
@@ -35,7 +37,8 @@ export default function App() {
           <Route path="/hemdenservice" element={<Hemdenservice />} />
           <Route path="/firmenkunden" element={<Firmenkunden />} />
           <Route path="/kontakt" element={<Kontakt />} />
-          <Route path="*" element={<Home />} />
+          <Route path="/teppichreinigung" element={<Teppichreinigung />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

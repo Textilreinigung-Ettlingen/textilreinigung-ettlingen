@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import SeasonalDecoration from '../ui/SeasonalDecoration'
 import NoiseOverlay from '../ui/NoiseOverlay'
@@ -71,7 +72,7 @@ export default function Hero() {
           transition={{ duration: 1, ease, delay: 0.25 }}
           className="mt-7 max-w-4xl text-balance font-display text-4xl font-medium leading-[1.08] text-cream sm:text-5xl md:text-6xl lg:text-7xl"
         >
-          Meisterhaftes Handwerk für Textilien, die etwas bedeuten.
+          Textilreinigung Ettlingen – für Textilien, die etwas bedeuten.
         </motion.h1>
 
         <motion.p
@@ -92,6 +93,11 @@ export default function Hero() {
           className="mt-10"
         >
           <CTAGroup />
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-cream/80">
+            <span>Durlacher Straße 23, 76275 Ettlingen</span>
+            <Link to="/preise" className="font-medium text-gold-light underline underline-offset-4">Preise ansehen</Link>
+            <Link to="/kontakt" className="font-medium text-gold-light underline underline-offset-4">Öffnungszeiten & Anfahrt</Link>
+          </div>
         </motion.div>
       </div>
 

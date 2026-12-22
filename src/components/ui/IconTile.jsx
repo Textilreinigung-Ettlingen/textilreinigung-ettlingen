@@ -5,12 +5,13 @@ import Icon from './Icon'
 
 const MotionLink = motion(Link)
 
-export default function IconTile({ title, description, from, icon, href, index = 0 }) {
+export default function IconTile({ id, title, description, from, icon, href, index = 0 }) {
   const Tag = href ? MotionLink : motion.div
   const linkProp = href ? { to: href } : {}
 
   return (
     <Tag
+      id={id}
       {...linkProp}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}

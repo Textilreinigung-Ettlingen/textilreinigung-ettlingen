@@ -5,11 +5,7 @@ import QualityPromise from '../components/sections/QualityPromise'
 import FAQ from '../components/sections/FAQ'
 
 export default function Leistungen() {
-  useDocumentMeta(
-    'Leistungen | Textilreinigung Ettlingen',
-    'Textilreinigung, Wäscherei, Teppichreinigung, Versicherungsschadensabwicklung und Premium-Extras — alle Leistungen der Textilreinigung Ettlingen im Überblick.',
-    '/leistungen'
-  )
+  useDocumentMeta('/leistungen')
 
   return (
     <>

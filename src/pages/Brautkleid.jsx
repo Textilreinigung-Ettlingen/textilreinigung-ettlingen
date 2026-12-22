@@ -5,11 +5,7 @@ import Process from '../components/sections/Process'
 import FAQ from '../components/sections/FAQ'
 
 export default function Brautkleid() {
-  useDocumentMeta(
-    'Brautkleidreinigung Ettlingen | Textilreinigung Ettlingen',
-    'Brautkleid Reinigung in Ettlingen: vollständige Handreinigung und museale Aufbewahrung für Spitze, Perlen und feinste Stickereien. Ab 195,00 €.',
-    '/brautkleid'
-  )
+  useDocumentMeta('/brautkleid')
 
   return (
     <>

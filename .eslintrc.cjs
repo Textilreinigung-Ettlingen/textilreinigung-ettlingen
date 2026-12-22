@@ -12,7 +12,7 @@ module.exports = {
     ecmaFeatures: { jsx: true },
   },
   settings: { react: { version: 'detect' } },
-  ignorePatterns: ['dist', 'node_modules'],
+  ignorePatterns: ['dist', 'dist-ssr', 'node_modules'],
   plugins: ['react-refresh'],
   rules: {
     'react/prop-types': 'off',

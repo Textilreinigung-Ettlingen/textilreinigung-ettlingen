@@ -26,7 +26,7 @@ const flakes = Array.from({ length: 28 }, (_, index) => ({
 }))
 
 export default function SeasonalDecoration() {
-  const [season, setSeason] = useState(() => seasonAt(Date.now()))
+  const [season, setSeason] = useState(() => typeof window === 'undefined' ? null : seasonAt(Date.now()))
 
   useEffect(() => {
     let timer

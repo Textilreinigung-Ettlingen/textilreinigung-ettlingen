@@ -4,11 +4,7 @@ import ShirtService from '../components/sections/ShirtService'
 import Process from '../components/sections/Process'
 
 export default function Hemdenservice() {
-  useDocumentMeta(
-    'Hemdenservice Ettlingen | Textilreinigung Ettlingen',
-    'Hemdenservice in Ettlingen mit Abo-Karten: Hemden auf Bügel oder gelegt, ab 4,25 € pro Hemd. Textilreinigung Ettlingen, Durlacher Str. 23.',
-    '/hemdenservice'
-  )
+  useDocumentMeta('/hemdenservice')
 
   return (
     <>

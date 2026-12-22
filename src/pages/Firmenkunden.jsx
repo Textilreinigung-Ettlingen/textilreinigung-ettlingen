@@ -4,11 +4,7 @@ import Corporate from '../components/sections/Corporate'
 import FAQ from '../components/sections/FAQ'
 
 export default function Firmenkunden() {
-  useDocumentMeta(
-    'Firmenkunden | Textilreinigung Ettlingen',
-    'Textilpflege für Praxen, Hotellerie, Gastronomie und Einzelhandel — feste Abhol- und Lieferrhythmen von Textilreinigung Ettlingen.',
-    '/firmenkunden'
-  )
+  useDocumentMeta('/firmenkunden')
 
   return (
     <>

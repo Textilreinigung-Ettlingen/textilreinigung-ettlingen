@@ -1,13 +1,10 @@
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import PageHero from '../components/layout/PageHero'
 import Contact from '../components/sections/Contact'
+import HolidayHours from '../components/sections/HolidayHours'
 
 export default function Kontakt() {
-  useDocumentMeta(
-    'Kontakt | Textilreinigung Ettlingen',
-    'Textilreinigung Ettlingen, Durlacher Str. 23, 76275 Ettlingen. Telefon 07243 3644717 — jetzt anrufen, per WhatsApp schreiben oder Route planen.',
-    '/kontakt'
-  )
+  useDocumentMeta('/kontakt')
 
   return (
     <>
@@ -18,6 +15,7 @@ export default function Kontakt() {
         image="/images/handgebuegelt.webp"
         imagePosition="center 30%"
       />
+      <HolidayHours />
       <Contact />
     </>
   )

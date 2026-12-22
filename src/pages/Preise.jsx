@@ -7,11 +7,7 @@ import { pricingCategories } from '../data/pricing'
 import { scrollToHash } from '../hooks/useSmoothScroll'
 
 export default function Preise() {
-  useDocumentMeta(
-    'Preise | Textilreinigung Ettlingen',
-    'Transparente Preise für Textilreinigung, Wäscherei, Brautkleidreinigung, Hemdenservice und Heimtextilien — Textilreinigung Ettlingen, Durlacher Str. 23.',
-    '/preise'
-  )
+  useDocumentMeta('/preise')
 
   return (
     <>

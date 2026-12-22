@@ -93,6 +93,12 @@ export default function CategoryTeasers() {
 
         <Reveal delay={0.3} className="mt-6 flex flex-wrap gap-4">
           <Link
+            to="/teppichreinigung"
+            className="flex-1 rounded-2xl border border-cream/10 px-6 py-5 text-sm font-medium text-cream/80 transition-colors hover:border-gold/40 hover:text-gold-light"
+          >
+            Teppichreinigung in Ettlingen
+          </Link>
+          <Link
             to="/leistungen"
             className="flex-1 rounded-2xl border border-cream/10 px-6 py-5 text-sm font-medium text-cream/80 transition-colors hover:border-gold/40 hover:text-gold-light"
           >

@@ -7,7 +7,7 @@
  * but framed as the business's own promise rather than attributed testimony.
  */
 export const googleReviewUrl =
-  'https://www.google.com/maps/search/?api=1&query=Textilreinigung+Ettlingen+Durlacher+Str.+23'
+  'https://maps.google.com/maps?cid=15111201641179252062'
 
 export const brandQuotes = [
   {
