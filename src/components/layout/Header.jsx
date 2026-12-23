@@ -14,6 +14,7 @@ export default function Header() {
   const [noticeDismissed, setNoticeDismissed] = useState(true)
   const [headerHeight, setHeaderHeight] = useState(0)
   const headerRef = useRef(null)
+  const menuButtonRef = useRef(null)
 
   useEffect(() => {
     function onScroll() {
@@ -29,12 +30,19 @@ export default function Header() {
     const root = document.documentElement
     const previousOverflow = root.style.overflow
     root.style.overflow = 'hidden'
-    const desktop = window.matchMedia('(min-width: 1024px)')
+    const desktop = window.matchMedia('(min-width: 1280px)')
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    window.addEventListener('keydown', closeOnEscape)
     const closeOnDesktop = (event) => { if (event.matches) setMenuOpen(false) }
     desktop.addEventListener('change', closeOnDesktop)
     return () => {
       root.style.overflow = previousOverflow
       desktop.removeEventListener('change', closeOnDesktop)
+      window.removeEventListener('keydown', closeOnEscape)
     }
   }, [menuOpen])
 
@@ -127,7 +135,7 @@ export default function Header() {
           <Logo className={scrolled || menuOpen ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'} />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex">
+        <nav className="hidden items-center gap-5 xl:flex 2xl:gap-9">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
@@ -143,7 +151,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           <a href={telHref} className="inline-flex items-center gap-2 text-sm font-medium text-cream">
             <Phone className="h-4 w-4" strokeWidth={2} />
             {business.phoneDisplay}
@@ -158,8 +166,9 @@ export default function Header() {
           aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
+          ref={menuButtonRef}
           onClick={() => setMenuOpen((v) => !v)}
-          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors lg:hidden"
+          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors xl:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -175,7 +184,7 @@ export default function Header() {
             id="mobile-navigation"
             data-lenis-prevent
             style={{ height: `calc(100dvh - ${headerHeight || 80}px)` }}
-            className="absolute inset-x-0 top-full z-40 h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain bg-ink [touch-action:pan-y] lg:hidden"
+            className="absolute inset-x-0 top-full z-40 h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain bg-ink [touch-action:pan-y] xl:hidden"
           >
             <div className="container-premium flex min-h-full flex-col justify-between gap-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-10">
               <nav className="flex shrink-0 flex-col gap-1 sm:gap-2">
@@ -200,7 +209,7 @@ export default function Header() {
                 <a href={telHref} className="btn-primary w-full">
                   <Phone className="h-4 w-4" /> {business.phoneDisplay}
                 </a>
-                <p className="text-center text-sm text-cream/50">
+                <p className="text-center text-sm text-cream/70">
                   {business.street}, {business.zip} {business.city}
                 </p>
               </div>

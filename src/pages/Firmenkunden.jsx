@@ -10,9 +10,13 @@ export default function Firmenkunden() {
     <>
       <PageHero
         eyebrow="Firmenkunden"
-        title="Ihr Betrieb läuft im Takt — wir passen uns an."
+        title="Textilpflege für Firmenkunden in Ettlingen"
         subtitle="Von der Arztpraxis bis zum Hotel: verlässliche Textilpflege im festen Rhythmus, diskret und in gleichbleibender Qualität."
         image="/images/firmenkunden.webp"
+        links={[
+          { label: 'Leistungen im Überblick', to: '/leistungen' },
+          { label: 'Kontakt für Firmenkunden', to: '/kontakt' },
+        ]}
       />
       <Corporate />
       <FAQ

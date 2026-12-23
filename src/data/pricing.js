@@ -1,3 +1,11 @@
+// Owner-confirmed prices, shared across service cards and the price list.
+export const premiumPricing = {
+  finish: 'ab 8,50 €',
+  handIroning: 'ab 5,00 €',
+  impregnationOnly: '14,00 €',
+  impregnationWithCleaning: '7,00 €',
+}
+
 export const pricingCategories = [
   {
     id: 'hemden',
@@ -69,7 +77,8 @@ export const pricingCategories = [
       { name: 'Motorrad-Hose inkl. Imprägnierung', price: '27,90 €' },
       { name: 'Motorrad-Jacke inkl. Imprägnierung', price: '39,90 €' },
       { name: 'Overall inkl. Imprägnierung', price: '49,90 €' },
-      { name: 'Nur Imprägnieren, ohne Reinigung', price: '14,00 €' },
+      { name: 'Nur Imprägnieren, ohne Reinigung', price: premiumPricing.impregnationOnly },
+      { name: 'Imprägnierung zusätzlich zur Reinigung', price: premiumPricing.impregnationWithCleaning },
     ],
   },
   {
@@ -144,8 +153,8 @@ export const pricingCategories = [
     category: 'Extras & Veredelung',
     note: 'Endpreis richtet sich nach Aufwand und Zustand des jeweiligen Stücks.',
     items: [
-      { name: 'Premium Finish (Pflegepaket)', price: 'ab 8,50 €' },
-      { name: 'Handgebügelt', price: 'ab 5,00 €' },
+      { name: 'Premium Finish (Pflegepaket)', price: premiumPricing.finish },
+      { name: 'Handgebügelt', price: premiumPricing.handIroning },
       { name: 'Tierhaar-Entfernung', price: 'ab 4,50 €' },
       { name: 'Fusselentfernung', price: 'ab 4,50 €' },
       { name: 'Spezielle Fleckenbehandlung', price: 'ab 3,00 €' },

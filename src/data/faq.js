@@ -1,3 +1,5 @@
+import { insuranceServiceCopy } from './services.js'
+
 export const faqs = [
   {
     id: 'dauer',
@@ -19,21 +21,21 @@ export const faqs = [
   },
   {
     id: 'schaden',
-    question: 'Wie läuft die Abwicklung bei einem Versicherungsschaden ab?',
+    question: 'Was kann ich bei Wasser- oder Brandschäden tun?',
     answer:
-      'Bei Wasser- oder Brandschäden dokumentieren wir den Zustand Ihrer Textilien fachgerecht und beraten Sie zur weiteren Vorgehensweise mit Ihrer Versicherung. Bringen Sie die betroffenen Stücke möglichst unberührt zu uns.',
+      insuranceServiceCopy,
   },
   {
     id: 'brautkleid-hand',
-    question: 'Wird mein Brautkleid wirklich per Hand gereinigt?',
+    question: 'Welche Reinigung ist bei einem empfindlichen Brautkleid sinnvoll?',
     answer:
-      'Ja. Brautkleider werden bei uns ausschließlich in Handarbeit gereinigt und anschließend fachgerecht für die Langzeitaufbewahrung vorbereitet, damit Spitze, Perlen und empfindliche Stoffe keinen Schaden nehmen.',
+      'Bei Spitze, Perlen, Seide und Stickereien besprechen wir bei der Abgabe die passende Reinigung und die Möglichkeiten zur Aufbewahrung.',
   },
   {
     id: 'brautkleid-dauer',
     question: 'Wie viel Vorlauf sollte ich für die Brautkleidreinigung einplanen?',
     answer:
-      'Da die Reinigung vollständig von Hand erfolgt, empfehlen wir, das Kleid zeitnah nach der Hochzeit und mit ausreichend Vorlauf zu bringen — insbesondere wenn eine museale Aufbewahrung gewünscht ist. Sprechen Sie uns gerne frühzeitig an.',
+      'Wir empfehlen, das Kleid zeitnah nach der Hochzeit und mit ausreichend Vorlauf zu bringen — insbesondere wenn eine museale Aufbewahrung gewünscht ist. Sprechen Sie uns gerne frühzeitig an.',
   },
   {
     id: 'firmenkunden-termine',

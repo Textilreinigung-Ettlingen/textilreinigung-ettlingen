@@ -13,10 +13,15 @@ export default function Preise() {
     <>
       <PageHero
         eyebrow="Preise"
-        title="Transparente Preise, ohne Überraschungen."
+        title="Preise für die Textilreinigung in Ettlingen"
         subtitle="Alle Richtwerte auf einen Blick — von Hemd und Anzug bis Bettwäsche und Brautkleid. Individuelle Beratung erhalten Sie bei Abgabe oder telefonisch."
         image="/images/preise.webp"
         imagePosition="center 25%"
+        links={[
+          { label: 'Brautkleidreinigung im Detail', to: '/brautkleid' },
+          { label: 'Hemdenservice und Abo-Karten', to: '/hemdenservice' },
+          { label: 'Teppichreinigung und Beratung', to: '/teppichreinigung' },
+        ]}
       />
 
       <section className="relative bg-ink pb-6 pt-14 md:pt-20">
@@ -67,7 +72,7 @@ export default function Preise() {
                 {cat.category}
               </h2>
               {cat.note && (
-                <p className="mt-2 text-sm italic text-cream/50">{cat.note}</p>
+                <p className="mt-2 text-sm italic text-cream/70">{cat.note}</p>
               )}
               <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                 {cat.items.map((item) => (

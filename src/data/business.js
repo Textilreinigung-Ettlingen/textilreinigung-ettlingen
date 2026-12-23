@@ -19,6 +19,21 @@ export const business = {
   ],
 }
 
+// Verified exceptional opening hours for Christmas/New Year 2026-27.
+export const holidayHours = [
+  { date: '2026-12-24', label: '24.12.2026 – Heiligabend', opens: '09:00', closes: '13:00' },
+  { date: '2026-12-25', label: '25.12.2026 – Weihnachten' },
+  { date: '2026-12-26', label: '26.12.2026 – Weihnachten' },
+  { date: '2026-12-31', label: '31.12.2026 – Silvester', opens: '09:00', closes: '13:00' },
+  { date: '2027-01-01', label: '01.01.2027 – Neujahr' },
+  { date: '2027-01-02', label: '02.01.2027' },
+]
+export const holidayNoticeEnds = Date.parse('2027-01-04T00:00:00+01:00')
+export const specialOpeningHoursSpecification = holidayHours.map(({ date, opens, closes }) => ({
+  '@type': 'OpeningHoursSpecification', validFrom: date, validThrough: date,
+  opens: opens || '00:00', closes: closes || '00:00',
+}))
+
 export const telHref = `tel:${business.phone.replace(/\s+/g, '')}`
 export const whatsappHref = `https://wa.me/${business.whatsapp.replace(/[^\d]/g, '')}`
 export const mailHref = `mailto:${business.email}`

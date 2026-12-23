@@ -15,7 +15,7 @@ export const brandQuotes = [
     context: 'Unser Anspruch an jede Reinigung',
   },
   {
-    quote: 'Handarbeit lässt sich nicht beschleunigen — und das ist gut so.',
+    quote: 'Ein besonderes Kleid verdient besondere Aufmerksamkeit.',
     context: 'Unsere Haltung zur Brautkleidreinigung',
   },
   {

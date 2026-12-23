@@ -1,3 +1,5 @@
+import { insuranceServiceCopy } from './services.js'
+
 export const processSteps = [
   {
     step: '01',
@@ -6,13 +8,13 @@ export const processSteps = [
   },
   {
     step: '02',
-    title: 'Prüfung',
-    description: 'Jedes Stück wird auf Material, Verarbeitung und Zustand geprüft, um die richtige Behandlung festzulegen.',
+    title: 'Beratung',
+    description: 'Wir besprechen Material, Zustand und gewünschte Behandlung bei der Abgabe.',
   },
   {
     step: '03',
-    title: 'Handreinigung',
-    description: 'Materialgerechte Reinigung in Handarbeit — schonend für Fasern, Farben und Verzierungen.',
+    title: 'Reinigung',
+    description: 'Wir besprechen die passende Reinigungsleistung und informieren Sie zum weiteren Ablauf.',
   },
   {
     step: '04',
@@ -33,8 +35,8 @@ export const processSteps = [
 
 export const qualityPromises = [
   {
-    title: 'Meisterhandwerk',
-    description: 'Handwerkliches Können, über Generationen weitergegeben — keine Fließbandware.',
+    title: 'Persönliche Beratung',
+    description: 'Ihre Fragen zur Pflege und zur Annahme besprechen wir persönlich.',
   },
   {
     title: 'Materialschutz',
@@ -45,8 +47,8 @@ export const qualityPromises = [
     description: 'Klare Kalkulation ohne versteckte Kosten — vor der Reinigung wie danach.',
   },
   {
-    title: 'Versicherte Abwicklung',
-    description: 'Professionelle Dokumentation und Beratung bei Schadensfällen.',
+    title: 'Schadensfälle',
+    description: insuranceServiceCopy,
   },
 ]
 

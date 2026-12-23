@@ -1,6 +1,40 @@
 import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { SITE_URL, routeMeta } from '../src/data/seo.js'
+import { holidayHours } from '../src/data/business.js'
+import { premiumPricing, pricingCategories } from '../src/data/pricing.js'
+import { premiumServices, insuranceServiceCopy } from '../src/data/services.js'
+const h1Topics = {
+  '/': 'Textilreinigung Ettlingen',
+  '/leistungen': 'Textilreinigung und W\u00e4scherei in Ettlingen',
+  '/preise': 'Preise f\u00fcr die Textilreinigung in Ettlingen',
+  '/brautkleid': 'Brautkleidreinigung in Ettlingen',
+  '/hemdenservice': 'Hemdenreinigung und B\u00fcgelservice in Ettlingen',
+  '/firmenkunden': 'Textilpflege f\u00fcr Firmenkunden in Ettlingen',
+  '/kontakt': 'Kontakt und \u00d6ffnungszeiten in Ettlingen',
+  '/teppichreinigung': 'Teppichreinigung in Ettlingen',
+}
+const contextualLinks = {
+  '/leistungen': ['/preise','/hemdenservice','/firmenkunden'],
+  '/preise': ['/brautkleid','/hemdenservice','/teppichreinigung'],
+  '/brautkleid': ['/preise','/kontakt'],
+  '/hemdenservice': ['/preise','/kontakt'],
+  '/firmenkunden': ['/leistungen','/kontakt'],
+  '/kontakt': ['/leistungen','/preise'],
+  '/teppichreinigung': ['/preise','/kontakt'],
+}
+const expectedHolidayHours = [
+  ['2026-12-24','09:00','13:00'], ['2026-12-25','00:00','00:00'], ['2026-12-26','00:00','00:00'],
+  ['2026-12-31','09:00','13:00'], ['2027-01-01','00:00','00:00'], ['2027-01-02','00:00','00:00'],
+]
+assert.deepEqual(holidayHours.map(day => [day.date, day.opens || '00:00', day.closes || '00:00']), expectedHolidayHours)
+assert.deepEqual(premiumPricing, { finish: 'ab 8,50 \u20ac', handIroning: 'ab 5,00 \u20ac', impregnationOnly: '14,00 \u20ac', impregnationWithCleaning: '7,00 \u20ac' })
+const priceItems = Object.fromEntries(pricingCategories.flatMap(cat => cat.items.map(item => [item.name, item.price])))
+assert.equal(priceItems['Premium Finish (Pflegepaket)'], premiumServices[0].price)
+assert.equal(priceItems['Handgeb\u00fcgelt'], premiumServices[1].price)
+assert(premiumServices[2].priceLines.includes(`${priceItems['Nur Impr\u00e4gnieren, ohne Reinigung']} ohne Reinigung`))
+assert(premiumServices[2].priceLines.includes(`${priceItems['Impr\u00e4gnierung zus\u00e4tzlich zur Reinigung']} zus\u00e4tzlich zur Reinigung`))
+assert.equal(insuranceServiceCopy, 'Wir beraten vorab und wickeln Versicherungssch\u00e4den direkt mit der Versicherung ab.')
 const titles = new Set(), descriptions = new Set()
 const sitemap = await readFile('dist/sitemap.xml','utf8')
 for (const [path,meta] of Object.entries(routeMeta)) {
@@ -14,15 +48,51 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   assert(html.includes(`rel="canonical" href="${SITE_URL}${path}"`))
   assert(sitemap.includes(`<loc>${SITE_URL}${path}</loc>`))
   assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1)
+  const h1 = html.match(/<h1(?:\s[^>]*|)>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, '')
+  assert(h1?.includes(h1Topics[path]), `H1 must describe the actual local service: ${path}`)
+  const mainContent = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || ''
+  for (const link of contextualLinks[path] || []) {
+    assert(mainContent.includes(`href="${link}"`), `Missing contextual link ${path} -> ${link}`)
+    assert(Object.hasOwn(routeMeta, link), `Unknown linked route ${link}`)
+  }
+  assert(html.includes('href="/fonts/fonts.css"') && !/fonts\.(?:googleapis|gstatic)\.com/.test(html))
   assert(!html.includes('<div id="root"></div>'))
   assert(!/style="[^"]*opacity:0(?:;|")/.test(html),'Invisible static content')
   assert(html.includes('Durlacher Str. 23')); assert(html.includes('07243 3644717'))
+  assert(!/Handarbeit|Handreinigung|Meisterhandwerk|seit Generationen|Versicherte Abwicklung|professionelle Abwicklung direkt/i.test(html), `Unverified operational claim: ${path}`)
+  assert(html.includes('Annahmestelle'), `Intake station identity missing: ${path}`)
   assert(html.includes('href="/impressum.html"') && html.includes('href="/datenschutz.html"'))
   assert(html.includes('href="/teppichreinigung"'))
   for(const a of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) await access('dist'+a[1])
-  for(const data of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(data[1])
+  for(const data of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    const parsed = JSON.parse(data[1]);
+    const localBusiness = parsed['@graph'].find(item => item['@type'] === 'DryCleaningOrLaundry')
+    assert.deepEqual(localBusiness.specialOpeningHoursSpecification.map(day => [day.validFrom, day.opens, day.closes]), expectedHolidayHours)
+    assert(localBusiness.specialOpeningHoursSpecification.every(day => day.validFrom === day.validThrough))
+    assert.equal(localBusiness.hasOfferCatalog.itemListElement.find(offer => offer.itemOffered.name === 'Versicherungssch\u00e4den').itemOffered.description, insuranceServiceCopy)
+  }
+  if (path === '/') {
+    assert(mainContent.includes(premiumPricing.finish) && mainContent.includes(premiumPricing.handIroning))
+    assert(mainContent.includes(`${premiumPricing.impregnationOnly} ohne Reinigung`) && mainContent.includes(`${premiumPricing.impregnationWithCleaning} zus\u00e4tzlich zur Reinigung`))
+  }
+  if (path === '/preise') {
+    for (const [label, price] of Object.entries(priceItems).filter(([label]) => ['Premium Finish (Pflegepaket)', 'Handgeb\u00fcgelt', 'Nur Impr\u00e4gnieren, ohne Reinigung','Impr\u00e4gnierung zus\u00e4tzlich zur Reinigung'].includes(label))) {
+      assert([...mainContent.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)].some(row => row[0].includes(label) && row[0].includes(price)), `Wrong visible price for ${label}`)
+    }
+  }
+  if (path === '/' || path === '/leistungen') assert(mainContent.includes(insuranceServiceCopy))
+  if (path === '/kontakt') {
+    assert(html.includes('for="contact-name"') && html.includes('id="contact-name"') && html.toLowerCase().includes('autocomplete="name"'))
+    assert(html.includes('for="contact-message"') && html.includes('id="contact-message"'))
+  }
   console.log('PASS', path, html.length, meta.title)
 }
+const fontCss = await readFile('dist/fonts/fonts.css','utf8')
+assert(!fontCss.includes('https://') && fontCss.includes('font-display: swap'))
+const fontPaths = [...new Set([...fontCss.matchAll(/url\((\/fonts\/[^)]+\.woff2)\)/g)].map(m => m[1]))]
+assert.equal(fontPaths.length,13)
+for (const fontPath of fontPaths) { const font = await readFile('dist'+fontPath); assert.equal(font.subarray(0,4).toString(),'wOF2') }
+for (const license of ['fraunces-OFL.txt','inter-OFL.txt']) assert((await readFile('dist/fonts/'+license,'utf8')).includes('SIL OPEN FONT LICENSE'))
 const missing=await readFile('dist/404.html','utf8'); assert(missing.includes('noindex, follow') && missing.includes('Seite nicht gefunden') && !missing.includes('rel="canonical"'))
 for(const file of ['impressum.html','datenschutz.html','agb.html','google9b2d521d5356f497.html']) await access('dist/'+file)
 console.log('PASS 404 + legal pages + verification file')

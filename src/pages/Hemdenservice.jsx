@@ -10,9 +10,13 @@ export default function Hemdenservice() {
     <>
       <PageHero
         eyebrow="Hemdenservice"
-        title="Ein makelloses Hemd ist kein Zufall — es ist ein Abo."
+        title="Hemdenreinigung und Bügelservice in Ettlingen"
         subtitle="Ob einzeln oder im Paket: Ihre Hemden sind bei uns in besten Händen, auf Bügel oder gelegt, ganz nach Ihrem Alltag."
         image="/images/hemdenservice.webp"
+        links={[
+          { label: 'Preisliste der Textilreinigung', to: '/preise' },
+          { label: 'Öffnungszeiten und Abgabe', to: '/kontakt' },
+        ]}
       />
       <ShirtService />
       <Process />

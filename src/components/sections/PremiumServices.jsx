@@ -37,7 +37,9 @@ export default function PremiumServices() {
                     <h3 className="font-display text-xl font-medium text-cream">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-cream/70">{item.description}</p>
                     <p className="mt-4 text-sm font-medium uppercase tracking-wider2 text-gold-light">
-                      {item.price}
+                      {(item.priceLines || [item.price]).map(price => (
+                        <span className="block" key={price}>{price}</span>
+                      ))}
                     </p>
                   </div>
                 </div>

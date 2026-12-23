@@ -60,7 +60,7 @@ export default function ShirtService() {
               <div className="mt-6 divide-y divide-cream/10">
                 {plan.options.map((opt) => (
                   <div key={opt.unit} className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0">
-                    <span className="text-xs uppercase tracking-wider2 text-cream/50">{opt.unit}</span>
+                    <span className="text-xs uppercase tracking-wider2 text-cream/70">{opt.unit}</span>
                     <p className="font-display text-2xl font-medium text-gold-light">
                       {opt.price}
                       <span className="ml-1 text-xs font-sans font-normal opacity-60">/ Hemd</span>

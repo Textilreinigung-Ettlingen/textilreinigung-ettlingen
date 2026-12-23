@@ -11,9 +11,14 @@ export default function Leistungen() {
     <>
       <PageHero
         eyebrow="Leistungen"
-        title="Jedes Material verdient die richtige Behandlung."
-        subtitle="Ein vollständiges Leistungsspektrum für Business-Garderobe, Haushaltstextilien und alles dazwischen — in Handarbeit, materialgerecht, in Ettlingen."
+        title="Textilreinigung und Wäscherei in Ettlingen"
+        subtitle="Persönliche Beratung und Annahme für Business-Garderobe, Haushaltstextilien und besondere Textilien. Sprechen Sie uns in Ettlingen auf die passende Reinigung an."
         image="/images/leistungen.webp"
+        links={[
+          { label: 'Preise der Textilreinigung', to: '/preise' },
+          { label: 'Hemdenservice und Abo-Karten', to: '/hemdenservice' },
+          { label: 'Textilpflege für Firmenkunden', to: '/firmenkunden' },
+        ]}
       />
       <Services />
       <QualityPromise />

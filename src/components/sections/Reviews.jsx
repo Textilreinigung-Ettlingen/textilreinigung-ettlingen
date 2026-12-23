@@ -26,7 +26,7 @@ export default function Reviews() {
               <p className="mt-2 font-display text-xl italic leading-snug text-cream">
                 {item.quote}
               </p>
-              <p className="mt-5 text-xs uppercase tracking-wider2 text-cream/50">
+              <p className="mt-5 text-xs uppercase tracking-wider2 text-cream/70">
                 {item.context}
               </p>
             </Reveal>

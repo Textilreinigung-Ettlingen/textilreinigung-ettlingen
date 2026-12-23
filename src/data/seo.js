@@ -2,11 +2,11 @@ export const SITE_URL = "https://textilreinigung-ettlingen.de"
 export const routeMeta = {
   "/": {
     "title": "Textilreinigung Ettlingen | Reinigung & Wäscherei in Ettlingen",
-    "description": "Professionelle Textilreinigung in Ettlingen: Anzüge, Hemden, Brautkleider, Teppiche und Heimtextilien. Preise, Beratung und Abgabe in der Durlacher Str. 23."
+    "description": "Annahmestelle für Textilreinigung in Ettlingen: Anzüge, Hemden, Brautkleider, Teppiche und Heimtextilien. Preise, Beratung und Abgabe in der Durlacher Str. 23."
   },
   "/leistungen": {
     "title": "Textilreinigung & Wäscherei Ettlingen | Leistungen",
-    "description": "Unsere Leistungen in Ettlingen: Textilreinigung, Wäscherei, Hemden, Brautkleider, Teppiche, Fleckenbehandlung und Imprägnierung. Preise und Beratung ansehen."
+    "description": "Unsere Leistungen in Ettlingen: Textilreinigung, Wäscherei, Hemden, Brautkleider, Teppiche, Fleckenbehandlung und Imprägnierung. Direkte Abwicklung von Versicherungsschäden nach Vorberatung."
   },
   "/preise": {
     "title": "Preise der Textilreinigung Ettlingen | Preisliste",
@@ -14,7 +14,7 @@ export const routeMeta = {
   },
   "/brautkleid": {
     "title": "Brautkleidreinigung Ettlingen bei Karlsruhe | ab 195 €",
-    "description": "Brautkleid in Ettlingen reinigen lassen: schonende Handreinigung für Spitze, Perlen und Stickereien, ab 195 €. Persönliche Beratung in der Durlacher Str. 23."
+    "description": "Brautkleid in Ettlingen reinigen lassen: Beratung zur Reinigung von Spitze, Perlen und Stickereien, ab 195 €. Persönliche Beratung in der Durlacher Str. 23."
   },
   "/hemdenservice": {
     "title": "Hemdenreinigung & Bügelservice Ettlingen | Hemden-Abo",

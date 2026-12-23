@@ -23,6 +23,7 @@ export default function Teppichreinigung() {
           <div className="rounded-2xl border border-gold/25 bg-ink-700 p-7 md:p-9">
             <h2 className="font-display text-2xl font-medium">Preis und Beratung</h2>
             <p className="mt-4 leading-relaxed text-cream/75">Der Preis richtet sich nach Größe, Material, Zustand und gewünschter Behandlung. Kontaktieren Sie uns für eine verbindliche Auskunft. Abholung und Lieferung stimmen wir persönlich mit Ihnen ab.</p>
+            <Link to="/kontakt" className="mt-4 inline-block text-sm font-medium text-gold-light underline underline-offset-4">Anfahrt und Öffnungszeiten</Link>
             <div className="mt-6"><CTAGroup /></div>
             <Link to="/preise" className="mt-6 inline-block text-gold-light underline underline-offset-4">Alle Reinigungspreise ansehen</Link>
           </div>

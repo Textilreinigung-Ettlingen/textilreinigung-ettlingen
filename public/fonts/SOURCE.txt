@@ -1,0 +1,19 @@
+Google Fonts CSS source:
+https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap
+
+Original unmodified WOFF2 assets (URL, local filename, byte count, SHA-256):
+https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 | 460720442a1e802a.woff2 | 67380 | 460720442a1e802a99354e83b86bb39c1aef13bf3ccf421affa5cfcd34a302ae
+https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCBTeO-U.woff2 | 7a8ffacf4a055d66.woff2 | 19812 | 7a8ffacf4a055d667837225d279ca5ea3b3b49d500c45b50a032983f8f233628
+https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCFTeO-U.woff2 | bf67426d58598c0f.woff2 | 59472 | bf67426d58598c0f203f3802c21f7077d218d372fc2e0c4ffcc3b2a66b96216e
+https://fonts.gstatic.com/s/fraunces/v40/6NUs8FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChJdt9hFwpX9W37lm1_mv0iQg.woff2 | d85afad01f9c51fd.woff2 | 42132 | d85afad01f9c51fd19f20452627bdf0a77a6de269b86e4e15cd6dd8512a360a0
+https://fonts.gstatic.com/s/fraunces/v40/6NUs8FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChJdt9hFwpX9W37lm1_mvIiQvTm.woff2 | 3651bf6dac12c587.woff2 | 12032 | 3651bf6dac12c58719581d8642ebf9f06c79eee296557b9743b5e0f822dd9af7
+https://fonts.gstatic.com/s/fraunces/v40/6NUs8FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChJdt9hFwpX9W37lm1_mvMiQvTm.woff2 | b68d8766318df90b.woff2 | 37756 | b68d8766318df90b5b7670f0b547da53a98b4f524a23ae7dd871b110373c3044
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2 | 1edcfd00add24ab7.woff2 | 18780 | 1edcfd00add24ab7d3d5615c581ebcfcb05f18490679092d25ed39551dba086c
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 | 7607354f1c7c3aff.woff2 | 48368 | 7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2 | 3200c2fa36ae1ea9.woff2 | 18908 | 3200c2fa36ae1ea9bf3090889e9c3fb97cab4422df551400eb46c2dca3c93ae3
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2 | 8bfb02595f5ea5b0.woff2 | 85164 | 8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2 | 3dbdfc81234bd786.woff2 | 25988 | 3dbdfc81234bd786067d769931f1d0906c68d28680f642b5a3f2de7b46abb0fe
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2 | 9f4d457df581f971.woff2 | 11332 | 9f4d457df581f97116a801ebbb317f42fd18c15362ac63622dcd783d757de798
+https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2 | b3d4ae8f6a279afb.woff2 | 10300 | b3d4ae8f6a279afbc6693def1554dfdd725aa35e3fef0ded09e227c644a858be
+
+OFL license source: https://github.com/google/fonts/tree/main/ofl/fraunces and https://github.com/google/fonts/tree/main/ofl/inter

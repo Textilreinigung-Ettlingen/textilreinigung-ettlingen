@@ -3,8 +3,8 @@ import NoiseOverlay from '../ui/NoiseOverlay'
 import CTAGroup from '../ui/CTAGroup'
 
 const facts = [
-  { label: 'Reinigung', value: 'Vollständig in Handarbeit' },
-  { label: 'Aufbewahrung', value: 'Säurefrei & lichtgeschützt' },
+  { label: 'Pflege', value: 'Persönliche Beratung' },
+  { label: 'Aufbewahrung', value: 'Auf Anfrage' },
   { label: 'Ab Preis', value: '195,00 €' },
 ]
 
@@ -21,7 +21,7 @@ export default function Bridal() {
             <div className="absolute inset-0 flex items-end justify-center overflow-hidden">
               <img
                 src="/images/brautkleid.webp"
-                alt="Handgereinigtes Brautkleid auf Schneiderpuppe — Textilreinigung Ettlingen"
+                alt="Brautkleid auf Schneiderpuppe"
                 className="h-[92%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
                 loading="lazy"
               />
@@ -41,10 +41,7 @@ export default function Bridal() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-xl text-balance leading-relaxed text-cream/70 md:text-lg">
-              Spitze, Perlen, Seide und feinste Stickereien verzeihen keine Eile. Deshalb
-              reinigen wir Brautkleider ausschließlich von Hand und bereiten sie anschließend
-              fachgerecht für die langfristige, museale Aufbewahrung vor — bereit, wenn Sie es
-              eines Tages wieder in den Händen halten möchten.
+              Spitze, Perlen, Seide und feine Stickereien benötigen besondere Aufmerksamkeit. Bringen Sie Ihr Brautkleid zur Annahmestelle in Ettlingen. Wir besprechen die passende Reinigung, den Aufwand und die Möglichkeiten zur langfristigen Aufbewahrung.
             </p>
           </Reveal>
 
@@ -52,7 +49,7 @@ export default function Bridal() {
             {facts.map((fact, i) => (
               <Reveal key={fact.label} delay={0.1 + i * 0.08}>
                 <p className="font-display text-lg font-medium text-cream md:text-xl">{fact.value}</p>
-                <p className="mt-1 text-xs uppercase tracking-wider2 text-cream/50">{fact.label}</p>
+                <p className="mt-1 text-xs uppercase tracking-wider2 text-cream/70">{fact.label}</p>
               </Reveal>
             ))}
           </div>
@@ -62,9 +59,7 @@ export default function Bridal() {
               Optional: museale Aufbewahrungsbox
             </p>
             <p className="mt-2 text-sm leading-relaxed text-cream/70">
-              Auf Wunsch bewahren wir Ihr Brautkleid in einer speziellen, mit Seidenpapier
-              ausgelegten Aufbewahrungsbox auf. Der Preis richtet sich nach der Größe der Box
-              und wird auf Anfrage ermittelt.
+              Wenn Sie eine spezielle Aufbewahrungsbox für Ihr Brautkleid wünschen, sprechen Sie uns bei der Abgabe an. Möglichkeiten und Preis klären wir auf Anfrage.
             </p>
           </Reveal>
 

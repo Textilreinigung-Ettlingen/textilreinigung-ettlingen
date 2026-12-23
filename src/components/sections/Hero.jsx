@@ -81,9 +81,7 @@ export default function Hero() {
           transition={{ duration: 0.9, ease, delay: 0.45 }}
           className="mt-7 max-w-xl text-balance text-base leading-relaxed text-cream/70 md:text-lg"
         >
-          Von Anzügen über Brautkleider bis zur Firmenwäsche — wir behandeln jedes
-          Stück wie ein Unikat. In Handarbeit, materialgerecht, seit Generationen
-          in Karlsruhe, jetzt auch in Ettlingen.
+          Ihre Annahmestelle für Textilreinigung in Ettlingen: Von Anzügen über Brautkleider bis zur Firmenwäsche beraten wir Sie zur passenden Pflege und nehmen Ihre Textilien entgegen.
         </motion.p>
 
         <motion.div
@@ -107,8 +105,8 @@ export default function Hero() {
         transition={{ duration: 1, delay: 1, opacity: { duration: 1 }, y: { duration: 3.5, repeat: Infinity, ease: 'easeInOut' } }}
         className="pointer-events-none absolute right-8 top-40 hidden rounded-2xl border border-cream/15 bg-cream/5 px-5 py-4 backdrop-blur-md md:block"
       >
-        <p className="text-2xl font-display font-medium text-cream">100%</p>
-        <p className="text-xs uppercase tracking-wider2 text-cream/60">Handarbeit</p>
+        <p className="text-2xl font-display font-medium text-cream">Vor Ort</p>
+        <p className="text-xs uppercase tracking-wider2 text-cream/80">Persönliche Beratung</p>
       </motion.div>
 
       <motion.div
@@ -125,7 +123,7 @@ export default function Hero() {
           }}
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex flex-col items-center gap-2 text-cream/50"
+          className="flex flex-col items-center gap-2 rounded-lg bg-ink/90 px-3 py-2 text-cream"
           aria-label="Weiter scrollen"
         >
           <span className="text-[0.65rem] uppercase tracking-wider2">Entdecken</span>

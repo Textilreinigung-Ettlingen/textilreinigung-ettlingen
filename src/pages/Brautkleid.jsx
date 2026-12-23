@@ -11,10 +11,14 @@ export default function Brautkleid() {
     <>
       <PageHero
         eyebrow="Brautkleidreinigung"
-        title="Für das Kleid, das mehr verdient als eine Reinigung."
+        title="Brautkleidreinigung in Ettlingen"
         subtitle="Vom ersten Tanz bis zur musealen Aufbewahrung — wir begleiten Ihr Brautkleid mit der Sorgfalt, die ein einmaliges Stück verdient."
         image="/images/premium-finish.webp"
         imagePosition="center 35%"
+        links={[
+          { label: 'Preisliste für die Reinigung', to: '/preise' },
+          { label: 'Abgabe und Beratung in Ettlingen', to: '/kontakt' },
+        ]}
       />
       <Bridal />
       <Process />

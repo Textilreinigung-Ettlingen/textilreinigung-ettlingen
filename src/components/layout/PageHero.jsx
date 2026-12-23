@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import NoiseOverlay from '../ui/NoiseOverlay'
 
 const ease = [0.16, 1, 0.3, 1]
 
-export default function PageHero({ eyebrow, title, subtitle, image, imagePosition = 'center' }) {
+export default function PageHero({ eyebrow, title, subtitle, image, imagePosition = 'center', links = [] }) {
   return (
     <section className="relative min-h-[420px] overflow-hidden bg-ink pb-20 pt-36 text-cream md:min-h-[480px] md:pb-24 md:pt-44">
       {image && (
@@ -46,6 +47,19 @@ export default function PageHero({ eyebrow, title, subtitle, image, imagePositio
           >
             {subtitle}
           </motion.p>
+        )}
+        {links.length > 0 && (
+          <nav aria-label="Passende Informationen" className="mt-6 max-w-2xl">
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {links.map(({ label, to }) => (
+                <li key={to}>
+                  <Link to={to} className="inline-block py-1 text-sm font-medium text-gold-light underline underline-offset-4 hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
       </div>
     </section>

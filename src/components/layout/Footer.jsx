@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import Logo from '../ui/Logo'
 import { navLinks } from '../../data/nav'
-import { business, telHref, mailHref, temporaryClosure, isTemporaryClosureActive } from '../../data/business'
+import { business, telHref, mailHref, temporaryClosure, isTemporaryClosureActive, holidayHours, holidayNoticeEnds } from '../../data/business'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -13,8 +13,7 @@ export default function Footer() {
         <div className="md:col-span-4">
           <Logo />
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/60">
-            Meisterhandwerk für Business-Garderobe, Brautkleider und feine Textilien —
-            seit Generationen in Karlsruhe, jetzt auch in Ettlingen.
+            Annahmestelle für Business-Garderobe, Brautkleider und feine Textilien in Ettlingen. Persönliche Beratung, Abgabe und Abholung.
           </p>
         </div>
 
@@ -60,10 +59,17 @@ export default function Footer() {
                   <Clock className="h-4 w-4 shrink-0 text-gold-light" strokeWidth={1.5} />
                   {h.days}
                 </span>
-                <span className="text-right text-cream/50">{h.time}</span>
+                <span className="text-right text-cream/70">{h.time}</span>
               </li>
             ))}
           </ul>
+          {Date.now() < holidayNoticeEnds && (
+            <div className="mt-3 text-xs leading-relaxed text-cream/80">
+              <Link to="/kontakt" className="font-medium text-gold-light underline underline-offset-4">Sonderöffnungszeiten (haben Vorrang)</Link>
+              <p>{holidayHours.filter(day => day.opens).map(day => day.date.slice(8,10) + '.' + day.date.slice(5,7) + '.' + day.date.slice(0,4)).join(' / ')}: {holidayHours[0].opens}-{holidayHours[0].closes} Uhr</p>
+              <p>{holidayHours.filter(day => !day.opens).map(day => day.date.slice(8,10) + '.' + day.date.slice(5,7) + '.' + day.date.slice(0,4)).join(' / ')}: geschlossen</p>
+            </div>
+          )}
           {isTemporaryClosureActive() && (
             <p className="mt-4 rounded-lg border border-gold-light/30 bg-gold-light/10 px-3 py-2.5 text-xs leading-relaxed text-gold-light">
               {temporaryClosure.noteText}
@@ -73,7 +79,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="container-premium flex flex-col items-center justify-between gap-4 py-8 text-xs text-cream/40 md:flex-row">
+        <div className="container-premium flex flex-col items-center justify-between gap-4 py-8 text-xs text-cream/70 md:flex-row">
           <p>© {year} {business.name}. Alle Rechte vorbehalten.</p>
           <div className="flex items-center gap-6">
             <a href="/impressum.html" className="hover:text-cream/70">Impressum</a>

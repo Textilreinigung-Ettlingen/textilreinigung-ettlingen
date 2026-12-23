@@ -1,7 +1,19 @@
 import { readFile,writeFile,mkdir } from 'node:fs/promises'
 import { render } from '../dist-ssr/entry-server.js'
 import { SITE_URL, routeMeta } from '../src/data/seo.js'
-const base = await readFile('dist/index.html','utf8')
+import { specialOpeningHoursSpecification } from '../src/data/business.js'
+import { insuranceServiceCopy } from '../src/data/services.js'
+const template = await readFile('dist/index.html','utf8')
+const base = template.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open, json, close) => {
+  const data = JSON.parse(json)
+  const business = data['@graph'].find(item => item['@type'] === 'DryCleaningOrLaundry')
+  if (!business) throw new Error('Missing local business structured data')
+  business.specialOpeningHoursSpecification = specialOpeningHoursSpecification
+  const insurance = business.hasOfferCatalog.itemListElement.find(offer => offer.itemOffered.name === 'Versicherungsschäden')
+  if (!insurance) throw new Error('Missing insurance service structured data')
+  insurance.itemOffered.description = insuranceServiceCopy
+  return open + JSON.stringify(data) + close
+})
 const esc = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function tag(html,selector,value) {
   const re = new RegExp(`(<meta\\s+${selector}\\s+content=")[^"]*("\\s*/?>)`)

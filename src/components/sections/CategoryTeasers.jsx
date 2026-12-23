@@ -6,12 +6,12 @@ import SectionHeading from '../ui/SectionHeading'
 const categories = [
   {
     title: 'Brautkleidreinigung',
-    description: 'Handreinigung und museale Aufbewahrung für das Kleid Ihres Lebens.',
+    description: 'Brautkleidreinigung und Beratung zur Pflege und Aufbewahrung.',
     to: '/brautkleid',
     span: 'lg:col-span-7 lg:row-span-2',
     image: '/images/brautkleid.webp',
     fit: 'contain',
-    alt: 'Handgereinigtes Brautkleid — Textilreinigung Ettlingen',
+    alt: 'Brautkleid auf Schneiderpuppe',
   },
   {
     title: 'Hemdenservice',

@@ -1,9 +1,13 @@
+import { premiumPricing } from './pricing.js'
+
+export const insuranceServiceCopy = 'Wir beraten vorab und wickeln Versicherungsschäden direkt mit der Versicherung ab.'
+
 export const services = [
   {
     id: 'textilreinigung',
     title: 'Textilreinigung',
     description:
-      'Schonende Handreinigung für Anzüge, Hemden und feine Stoffe — materialgerecht gepflegt statt industriell durchgezogen.',
+      'Textilreinigung für Anzüge, Hemden und feine Stoffe. Wir beraten Sie zur passenden Pflege.',
     from: 'ab 5,90 €',
     icon: 'hanger',
   },
@@ -19,7 +23,7 @@ export const services = [
     id: 'brautkleid',
     title: 'Brautkleidreinigung',
     description:
-      'Sanfte Handreinigung und sichere Aufbewahrung für das Kleid, das nur einen Tag getragen wird — und ein Leben lang bleibt.',
+      'Brautkleidreinigung und Beratung zur Pflege und Aufbewahrung für das Kleid Ihres Lebens.',
     from: 'ab 195,00 €',
     icon: 'dress',
     href: '/brautkleid',
@@ -37,7 +41,7 @@ export const services = [
     id: 'schaden',
     title: 'Versicherungsschäden',
     description:
-      'Dokumentation und Beratung bei Wasser- und Brandschäden — professionelle Abwicklung direkt mit Ihrer Versicherung.',
+      insuranceServiceCopy,
     from: 'Beratung inklusive',
     icon: 'shield',
   },
@@ -54,7 +58,7 @@ export const services = [
 export const trustPoints = [
   {
     title: 'Professionell',
-    description: 'Handreinigung nach Meisterhandwerk statt Fließband — jedes Stück wird einzeln geprüft.',
+    description: 'Persönliche Beratung und Annahme Ihrer Textilien in Ettlingen.',
     icon: 'hand',
   },
   {
@@ -63,8 +67,8 @@ export const trustPoints = [
     icon: 'tag',
   },
   {
-    title: 'Versichert',
-    description: 'Professionelle Schadensabwicklung und Beratung bei Wasser- und Brandschäden.',
+    title: 'Schadensfälle',
+    description: insuranceServiceCopy,
     icon: 'shield',
   },
   {
@@ -78,21 +82,24 @@ export const premiumServices = [
   {
     title: 'Premium Finish',
     description: 'Veredelndes Pflegepaket für langlebigen Glanz und perfekten Fall Ihrer Textilien.',
-    price: '8,50 €',
+    price: premiumPricing.finish,
     image: '/images/premium-finish.webp',
     alt: 'Fließende Seidenstoff-Textur mit sanftem Glanz',
   },
   {
     title: 'Handgebügelt',
     description: 'Von Hand geführtes Finish für Stoffe, die keine Presse vertragen.',
-    price: '5,00 €',
+    price: premiumPricing.handIroning,
     image: '/images/handgebuegelt.webp',
     alt: 'Hemd wird von Hand gebügelt',
   },
   {
     title: 'Imprägnierung',
-    description: 'Wetterschutz für Ski- und Outdoorbekleidung, ohne den Stoff zu beschweren.',
-    price: 'ab 14,00 €',
+    description: 'Wetterschutz für Ski- und Outdoorbekleidung.',
+    priceLines: [
+      `${premiumPricing.impregnationOnly} ohne Reinigung`,
+      `${premiumPricing.impregnationWithCleaning} zusätzlich zur Reinigung`,
+    ],
     image: '/images/impraegnierung.webp',
     alt: 'Regentropfen auf einer imprägnierten Oberfläche',
   },

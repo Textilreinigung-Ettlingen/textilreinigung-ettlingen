@@ -100,22 +100,33 @@ export default function Contact() {
               Öffnet Ihr E-Mail-Programm mit vorausgefüllter Nachricht an uns.
             </p>
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <div>
+              <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-cream">Ihr Name</label>
               <input
+                id="contact-name"
+                name="name"
+                autoComplete="name"
                 type="text"
                 required
                 placeholder="Ihr Name"
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                className="w-full rounded-xl border border-cream/15 bg-transparent px-4 py-3 text-sm text-cream placeholder:text-cream/40 focus:border-gold-light focus:outline-none"
+                className="w-full rounded-xl border border-cream/15 bg-transparent px-4 py-3 text-sm text-cream placeholder:text-cream/70 focus:border-gold-light focus:outline-none"
               />
+              </div>
+              <div>
+              <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-cream">Ihre Nachricht</label>
               <textarea
+                id="contact-message"
+                name="message"
                 required
                 rows={4}
                 placeholder="Ihre Nachricht"
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                className="w-full resize-none rounded-xl border border-cream/15 bg-transparent px-4 py-3 text-sm text-cream placeholder:text-cream/40 focus:border-gold-light focus:outline-none"
+                className="w-full resize-none rounded-xl border border-cream/15 bg-transparent px-4 py-3 text-sm text-cream placeholder:text-cream/70 focus:border-gold-light focus:outline-none"
               />
+              </div>
               <button type="submit" className="btn-primary w-full sm:w-auto">
                 <Send className="h-4 w-4" strokeWidth={2} />
                 Nachricht senden

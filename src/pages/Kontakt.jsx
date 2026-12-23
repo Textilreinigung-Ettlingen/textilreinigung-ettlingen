@@ -10,10 +10,14 @@ export default function Kontakt() {
     <>
       <PageHero
         eyebrow="Kontakt"
-        title="Wir freuen uns auf Sie."
+        title="Kontakt und Öffnungszeiten in Ettlingen"
         subtitle="Rufen Sie an, schreiben Sie uns per WhatsApp oder besuchen Sie uns direkt in der Durlacher Str. 23 in Ettlingen."
         image="/images/handgebuegelt.webp"
         imagePosition="center 30%"
+        links={[
+          { label: 'Reinigungsleistungen im Überblick', to: '/leistungen' },
+          { label: 'Preisliste vor der Abgabe', to: '/preise' },
+        ]}
       />
       <HolidayHours />
       <Contact />
