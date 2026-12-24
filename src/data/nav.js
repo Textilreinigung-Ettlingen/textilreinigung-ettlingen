@@ -5,5 +5,6 @@ export const navLinks = [
   { label: 'Hemdenservice', to: '/hemdenservice' },
   { label: 'Teppiche', to: '/teppichreinigung' },
   { label: 'Firmenkunden', to: '/firmenkunden' },
+  { label: 'Schadensfälle', to: '/versicherungsschaeden' },
   { label: 'Kontakt', to: '/kontakt' },
 ]

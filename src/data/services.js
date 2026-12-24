@@ -44,6 +44,7 @@ export const services = [
       insuranceServiceCopy,
     from: 'Beratung inklusive',
     icon: 'shield',
+    href: '/versicherungsschaeden',
   },
   {
     id: 'service-extras',
@@ -70,6 +71,7 @@ export const trustPoints = [
     title: 'Schadensfälle',
     description: insuranceServiceCopy,
     icon: 'shield',
+    href: '/versicherungsschaeden',
   },
   {
     title: 'Plastikfrei',

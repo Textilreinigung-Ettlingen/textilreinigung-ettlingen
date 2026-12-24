@@ -5,19 +5,19 @@
   # Explicit legacy paths: do not redirect Apache's internal DirectoryIndex request.
   RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
   RewriteRule ^index\.html$ https://textilreinigung-ettlingen.de/ [R=301,L]
-  RewriteRule ^(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt)\.html$ https://textilreinigung-ettlingen.de/$1 [R=301,L]
+  RewriteRule ^(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt|versicherungsschaeden)\.html$ https://textilreinigung-ettlingen.de/$1 [R=301,L]
   RewriteRule ^contact\.html$ https://textilreinigung-ettlingen.de/kontakt [R=301,L]
-  RewriteRule ^schaden\.html$ https://textilreinigung-ettlingen.de/leistungen#schaden [R=301,L,NE]
+  RewriteRule ^schaden\.html$ https://textilreinigung-ettlingen.de/versicherungsschaeden [R=301,L]
   RewriteRule ^ueber-uns\.html$ https://textilreinigung-ettlingen.de/ [R=301,L]
-  RewriteRule ^(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt|teppichreinigung)/$ https://textilreinigung-ettlingen.de/$1 [R=301,L]
+  RewriteRule ^(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt|teppichreinigung|versicherungsschaeden)/$ https://textilreinigung-ettlingen.de/$1 [R=301,L]
   RewriteCond %{THE_REQUEST} \s/+prerender/ [NC]
-  RewriteRule ^prerender/(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt|teppichreinigung)\.html$ https://textilreinigung-ettlingen.de/$1 [R=301,L]
+  RewriteRule ^prerender/(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt|teppichreinigung|versicherungsschaeden)\.html$ https://textilreinigung-ettlingen.de/$1 [R=301,L]
   # All other requests: one canonical HTTPS host.
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.textilreinigung-ettlingen\.de$ [NC]
   RewriteRule ^(.*)$ https://textilreinigung-ettlingen.de/$1 [R=301,L]
   # Serve the fully rendered static HTML for each stable route.
-  RewriteRule ^(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt|teppichreinigung)$ /prerender/$1.html [L]
+  RewriteRule ^(leistungen|preise|brautkleid|hemdenservice|firmenkunden|kontakt|teppichreinigung|versicherungsschaeden)$ /prerender/$1.html [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ - [R=404,L]

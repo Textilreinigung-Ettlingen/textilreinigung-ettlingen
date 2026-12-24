@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
 import { trustPoints } from '../../data/services'
@@ -13,7 +14,12 @@ export default function TrustBar() {
             </div>
             <div>
               <h3 className="font-display text-lg font-medium text-cream">{point.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-cream/65">{point.description}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-cream/75">{point.description}</p>
+              {point.href && (
+                <Link to={point.href} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-gold-light underline underline-offset-4">
+                  Hilfe bei Brand und Wasserschaden
+                </Link>
+              )}
             </div>
           </Reveal>
         ))}

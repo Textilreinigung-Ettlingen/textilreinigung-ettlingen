@@ -13,6 +13,7 @@ import Hemdenservice from './pages/Hemdenservice'
 import Firmenkunden from './pages/Firmenkunden'
 import Kontakt from './pages/Kontakt'
 import Teppichreinigung from './pages/Teppichreinigung'
+import Versicherungsschaeden from './pages/Versicherungsschaeden'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/firmenkunden" element={<Firmenkunden />} />
           <Route path="/kontakt" element={<Kontakt />} />
           <Route path="/teppichreinigung" element={<Teppichreinigung />} />
+          <Route path="/versicherungsschaeden" element={<Versicherungsschaeden />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

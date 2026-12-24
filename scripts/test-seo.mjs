@@ -1,9 +1,27 @@
 import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { SITE_URL, routeMeta } from '../src/data/seo.js'
+import { seasonAt } from '../src/data/seasonal.js'
 import { holidayHours } from '../src/data/business.js'
 import { premiumPricing, pricingCategories } from '../src/data/pricing.js'
 import { premiumServices, insuranceServiceCopy } from '../src/data/services.js'
+const seasonCases = [
+  ['2026-11-24T23:59:59+01:00', null],
+  ['2026-11-25T00:00:00+01:00', 'christmas'],
+  ['2026-12-24T00:00:00+01:00', 'christmas'],
+  ['2026-12-24T23:59:59+01:00', 'christmas'],
+  ['2026-12-25T00:00:00+01:00', null],
+  ['2026-12-31T23:59:59+01:00', null],
+  ['2026-12-31T22:59:59Z', null],
+  ['2026-12-31T23:00:00Z', 'new-year'],
+  ['2027-01-01T00:00:00+01:00', 'new-year'],
+  ['2027-01-07T23:59:59+01:00', 'new-year'],
+  ['2027-01-08T00:00:00+01:00', null],
+]
+for (const [timestamp, expected] of seasonCases) {
+  assert.equal(seasonAt(Date.parse(timestamp)), expected, timestamp)
+}
+console.log('PASS', seasonCases.length, 'season boundary cases')
 const h1Topics = {
   '/': 'Textilreinigung Ettlingen',
   '/leistungen': 'Textilreinigung und W\u00e4scherei in Ettlingen',
@@ -13,15 +31,18 @@ const h1Topics = {
   '/firmenkunden': 'Textilpflege f\u00fcr Firmenkunden in Ettlingen',
   '/kontakt': 'Kontakt und \u00d6ffnungszeiten in Ettlingen',
   '/teppichreinigung': 'Teppichreinigung in Ettlingen',
+  '/versicherungsschaeden': 'Brand- und Wasserschäden an Textilien in Ettlingen',
 }
 const contextualLinks = {
-  '/leistungen': ['/preise','/hemdenservice','/firmenkunden'],
+  '/': ['/versicherungsschaeden'],
+  '/leistungen': ['/preise','/hemdenservice','/firmenkunden','/versicherungsschaeden'],
   '/preise': ['/brautkleid','/hemdenservice','/teppichreinigung'],
   '/brautkleid': ['/preise','/kontakt'],
   '/hemdenservice': ['/preise','/kontakt'],
   '/firmenkunden': ['/leistungen','/kontakt'],
   '/kontakt': ['/leistungen','/preise'],
   '/teppichreinigung': ['/preise','/kontakt'],
+  '/versicherungsschaeden': ['/kontakt','/leistungen'],
 }
 const expectedHolidayHours = [
   ['2026-12-24','09:00','13:00'], ['2026-12-25','00:00','00:00'], ['2026-12-26','00:00','00:00'],
@@ -63,13 +84,16 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   assert(html.includes('Annahmestelle'), `Intake station identity missing: ${path}`)
   assert(html.includes('href="/impressum.html"') && html.includes('href="/datenschutz.html"'))
   assert(html.includes('href="/teppichreinigung"'))
+  assert(html.includes('href="/versicherungsschaeden"'))
   for(const a of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) await access('dist'+a[1])
   for(const data of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     const parsed = JSON.parse(data[1]);
     const localBusiness = parsed['@graph'].find(item => item['@type'] === 'DryCleaningOrLaundry')
     assert.deepEqual(localBusiness.specialOpeningHoursSpecification.map(day => [day.validFrom, day.opens, day.closes]), expectedHolidayHours)
     assert(localBusiness.specialOpeningHoursSpecification.every(day => day.validFrom === day.validThrough))
-    assert.equal(localBusiness.hasOfferCatalog.itemListElement.find(offer => offer.itemOffered.name === 'Versicherungssch\u00e4den').itemOffered.description, insuranceServiceCopy)
+    const insurance = localBusiness.hasOfferCatalog.itemListElement.find(offer => offer.itemOffered.name === 'Versicherungssch\u00e4den').itemOffered
+    assert.equal(insurance.description, insuranceServiceCopy)
+    assert.equal(insurance.url, SITE_URL + '/versicherungsschaeden')
   }
   if (path === '/') {
     assert(mainContent.includes(premiumPricing.finish) && mainContent.includes(premiumPricing.handIroning))
@@ -80,13 +104,23 @@ for (const [path,meta] of Object.entries(routeMeta)) {
       assert([...mainContent.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)].some(row => row[0].includes(label) && row[0].includes(price)), `Wrong visible price for ${label}`)
     }
   }
-  if (path === '/' || path === '/leistungen') assert(mainContent.includes(insuranceServiceCopy))
+  if (path === '/' || path === '/leistungen' || path === '/versicherungsschaeden') assert(mainContent.includes(insuranceServiceCopy))
+  if (path === '/versicherungsschaeden') {
+    for (const term of ['Brandschäden','Wasserschäden','Schadennummer','Vorberatung','Versicherung']) {
+      assert(mainContent.toLowerCase().includes(term.toLowerCase()), `Missing insurance content: ${term}`)
+    }
+    assert(mainContent.includes('können wir nicht garantieren') && mainContent.includes('entscheidet Ihre Versicherung'))
+  }
   if (path === '/kontakt') {
     assert(html.includes('for="contact-name"') && html.includes('id="contact-name"') && html.toLowerCase().includes('autocomplete="name"'))
     assert(html.includes('for="contact-message"') && html.includes('id="contact-message"'))
   }
   console.log('PASS', path, html.length, meta.title)
 }
+assert.equal([...sitemap.matchAll(/<loc>/g)].length, Object.keys(routeMeta).length)
+const htaccess = await readFile('dist/.htaccess','utf8')
+assert(htaccess.includes('RewriteRule ^schaden\\.html$ https://textilreinigung-ettlingen.de/versicherungsschaeden'))
+assert(htaccess.includes('versicherungsschaeden)$ /prerender/$1.html'))
 const fontCss = await readFile('dist/fonts/fonts.css','utf8')
 assert(!fontCss.includes('https://') && fontCss.includes('font-display: swap'))
 const fontPaths = [...new Set([...fontCss.matchAll(/url\((\/fonts\/[^)]+\.woff2)\)/g)].map(m => m[1]))]

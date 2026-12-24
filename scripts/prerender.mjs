@@ -12,6 +12,7 @@ const base = template.replace(/(<script type="application\/ld\+json">)([\s\S]*?)
   const insurance = business.hasOfferCatalog.itemListElement.find(offer => offer.itemOffered.name === 'Versicherungsschäden')
   if (!insurance) throw new Error('Missing insurance service structured data')
   insurance.itemOffered.description = insuranceServiceCopy
+  insurance.itemOffered.url = SITE_URL + '/versicherungsschaeden'
   return open + JSON.stringify(data) + close
 })
 const esc = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')

@@ -28,6 +28,10 @@ export const routeMeta = {
     "title": "Kontakt & Öffnungszeiten | Textilreinigung Ettlingen",
     "description": "Durlacher Str. 23, 76275 Ettlingen. Öffnungszeiten, Telefon 07243 3644717, WhatsApp und Anfahrt zur Textilreinigung Ettlingen."
   },
+  "/versicherungsschaeden": {
+    "title": "Brand- und Wasserschäden an Textilien | Textilreinigung Ettlingen",
+    "description": "Textilien nach Brand- oder Wasserschaden in Ettlingen: persönliche Vorberatung und direkte Abwicklung mit der Versicherung. Jetzt Kontakt aufnehmen."
+  },
   "/teppichreinigung": {
     "title": "Teppichreinigung Ettlingen | Orient- & Wollteppiche",
     "description": "Teppichreinigung in Ettlingen: persönliche Beratung, Abgabe in der Durlacher Str. 23 und Abholung oder Lieferung nach Vereinbarung. Preis anfragen."

@@ -30,7 +30,7 @@ export default function Header() {
     const root = document.documentElement
     const previousOverflow = root.style.overflow
     root.style.overflow = 'hidden'
-    const desktop = window.matchMedia('(min-width: 1280px)')
+    const desktop = window.matchMedia('(min-width: 1440px)')
     const closeOnEscape = (event) => {
       if (event.key !== 'Escape') return
       setMenuOpen(false)
@@ -71,8 +71,13 @@ export default function Header() {
       if (headerRef.current) setHeaderHeight(headerRef.current.offsetHeight)
     }
     measure()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    if (headerRef.current) observer?.observe(headerRef.current)
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
   }, [showNotice])
 
   return (
@@ -125,17 +130,17 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="container-premium flex h-20 items-center justify-between md:h-24">
+      <div className="container-premium flex h-20 items-center justify-between gap-5 md:h-24 min-[1440px]:max-w-[1536px] min-[1440px]:px-10">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="relative z-10"
+          className="relative z-10 shrink-0"
           aria-label="Textilreinigung Ettlingen — Startseite"
         >
           <Logo className={scrolled || menuOpen ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'} />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex 2xl:gap-9">
+        <nav className="hidden shrink-0 items-center gap-4 min-[1440px]:flex 2xl:gap-5">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
@@ -151,12 +156,12 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 xl:flex">
-          <a href={telHref} className="inline-flex items-center gap-2 text-sm font-medium text-cream">
+        <div className="hidden shrink-0 items-center gap-4 min-[1440px]:flex">
+          <a href={telHref} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-cream">
             <Phone className="h-4 w-4" strokeWidth={2} />
             {business.phoneDisplay}
           </a>
-          <Link to="/kontakt" className="btn-gold !px-6 !py-3 text-xs">
+          <Link to="/kontakt" className="btn-gold whitespace-nowrap !px-5 !py-3 text-xs">
             Kontakt aufnehmen
           </Link>
         </div>
@@ -168,7 +173,7 @@ export default function Header() {
           aria-controls="mobile-navigation"
           ref={menuButtonRef}
           onClick={() => setMenuOpen((v) => !v)}
-          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors xl:hidden"
+          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors min-[1440px]:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -184,7 +189,7 @@ export default function Header() {
             id="mobile-navigation"
             data-lenis-prevent
             style={{ height: `calc(100dvh - ${headerHeight || 80}px)` }}
-            className="absolute inset-x-0 top-full z-40 h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain bg-ink [touch-action:pan-y] xl:hidden"
+            className="absolute inset-x-0 top-full z-40 h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain bg-ink [touch-action:pan-y] min-[1440px]:hidden"
           >
             <div className="container-premium flex min-h-full flex-col justify-between gap-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-10">
               <nav className="flex shrink-0 flex-col gap-1 sm:gap-2">

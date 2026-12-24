@@ -3,17 +3,7 @@ import ChristmasGreeting from './ChristmasGreeting'
 import christmasTree from '../../assets/seasonal/christmas-tree.svg'
 import newYear from '../../assets/seasonal/new-year.svg'
 import './SeasonalDecoration.css'
-
-// Midnight in Ettlingen (CET). These dates apply only to the 2026 season.
-const start = Date.parse('2026-11-25T00:00:00+01:00')
-const christmasEve = Date.parse('2026-12-24T00:00:00+01:00')
-const newYearsDay = Date.parse('2027-01-01T00:00:00+01:00')
-const transitions = [start, christmasEve, newYearsDay]
-
-function seasonAt(time) {
-  if (time < start || time >= newYearsDay) return null
-  return time < christmasEve ? 'christmas' : 'new-year'
-}
+import { seasonAt, seasonalTransitions } from '../../data/seasonal'
 
 // Fixed positions prevent the snow from jumping when React re-renders the hero.
 const flakes = Array.from({ length: 28 }, (_, index) => ({
@@ -26,7 +16,7 @@ const flakes = Array.from({ length: 28 }, (_, index) => ({
 }))
 
 export default function SeasonalDecoration() {
-  const [season, setSeason] = useState(() => typeof window === 'undefined' ? null : seasonAt(Date.now()))
+  const [season, setSeason] = useState(null)
 
   useEffect(() => {
     let timer
@@ -34,7 +24,7 @@ export default function SeasonalDecoration() {
       window.clearTimeout(timer)
       const now = Date.now()
       setSeason(seasonAt(now))
-      const next = transitions.find(time => time > now)
+      const next = seasonalTransitions.find(time => time > now)
       // Browser timers accept at most a signed 32-bit delay.
       if (next) timer = window.setTimeout(sync, Math.min(next - now, 2147483647))
     }

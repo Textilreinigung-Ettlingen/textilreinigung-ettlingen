@@ -18,6 +18,7 @@ export default function Leistungen() {
           { label: 'Preise der Textilreinigung', to: '/preise' },
           { label: 'Hemdenservice und Abo-Karten', to: '/hemdenservice' },
           { label: 'Textilpflege für Firmenkunden', to: '/firmenkunden' },
+          { label: 'Versicherungsschäden: Brand und Wasser', to: '/versicherungsschaeden' },
         ]}
       />
       <Services />
