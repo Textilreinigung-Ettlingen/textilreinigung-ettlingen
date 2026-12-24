@@ -27,8 +27,9 @@ export const holidayHours = [
   { date: '2026-12-31', label: '31.12.2026 – Silvester', opens: '09:00', closes: '13:00' },
   { date: '2027-01-01', label: '01.01.2027 – Neujahr' },
   { date: '2027-01-02', label: '02.01.2027' },
+  { date: '2027-01-06', label: '06.01.2027 - Heilige Drei Könige' },
 ]
-export const holidayNoticeEnds = Date.parse('2027-01-04T00:00:00+01:00')
+export const holidayNoticeEnds = Date.parse('2027-01-07T00:00:00+01:00')
 export const specialOpeningHoursSpecification = holidayHours.map(({ date, opens, closes }) => ({
   '@type': 'OpeningHoursSpecification', validFrom: date, validThrough: date,
   opens: opens || '00:00', closes: closes || '00:00',

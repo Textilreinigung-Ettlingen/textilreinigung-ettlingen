@@ -7,7 +7,7 @@ export default function HolidayHours() {
     <section aria-labelledby="holiday-hours" className="border-y border-gold-light/30 bg-ink px-5 py-7 text-cream">
       <div className="mx-auto max-w-3xl">
         <h2 id="holiday-hours" className="font-display text-xl font-medium text-gold-light">
-          Öffnungszeiten über Weihnachten und Neujahr
+          Öffnungszeiten über Weihnachten, Neujahr und Heilige Drei Könige
         </h2>
         <dl className="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
           {holidayHours.map(({ date, label, opens, closes }) => (
@@ -17,7 +17,7 @@ export default function HolidayHours() {
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-sm text-cream/70">Die Sonderöffnungszeiten haben an diesen Tagen Vorrang. Ab Montag, 4. Januar 2027, gelten wieder die gewohnten Öffnungszeiten.</p>
+        <p className="mt-4 text-sm text-cream/70">Die Sonderöffnungszeiten haben an diesen Tagen Vorrang. An allen anderen Tagen gelten die gewohnten Öffnungszeiten.</p>
       </div>
     </section>
   )

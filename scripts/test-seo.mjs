@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { SITE_URL, routeMeta } from '../src/data/seo.js'
 import { seasonAt } from '../src/data/seasonal.js'
-import { holidayHours } from '../src/data/business.js'
+import { holidayHours, holidayNoticeEnds } from '../src/data/business.js'
 import { premiumPricing, pricingCategories } from '../src/data/pricing.js'
 import { premiumServices, insuranceServiceCopy } from '../src/data/services.js'
 const seasonCases = [
@@ -46,9 +46,10 @@ const contextualLinks = {
 }
 const expectedHolidayHours = [
   ['2026-12-24','09:00','13:00'], ['2026-12-25','00:00','00:00'], ['2026-12-26','00:00','00:00'],
-  ['2026-12-31','09:00','13:00'], ['2027-01-01','00:00','00:00'], ['2027-01-02','00:00','00:00'],
+  ['2026-12-31','09:00','13:00'], ['2027-01-01','00:00','00:00'], ['2027-01-02','00:00','00:00'], ['2027-01-06','00:00','00:00'],
 ]
 assert.deepEqual(holidayHours.map(day => [day.date, day.opens || '00:00', day.closes || '00:00']), expectedHolidayHours)
+assert.equal(holidayNoticeEnds, Date.parse('2027-01-07T00:00:00+01:00'))
 assert.deepEqual(premiumPricing, { finish: 'ab 8,50 \u20ac', handIroning: 'ab 5,00 \u20ac', impregnationOnly: '14,00 \u20ac', impregnationWithCleaning: '7,00 \u20ac' })
 const priceItems = Object.fromEntries(pricingCategories.flatMap(cat => cat.items.map(item => [item.name, item.price])))
 assert.equal(priceItems['Premium Finish (Pflegepaket)'], premiumServices[0].price)
@@ -110,6 +111,11 @@ for (const [path,meta] of Object.entries(routeMeta)) {
       assert(mainContent.toLowerCase().includes(term.toLowerCase()), `Missing insurance content: ${term}`)
     }
     assert(mainContent.includes('können wir nicht garantieren') && mainContent.includes('entscheidet Ihre Versicherung'))
+  }
+  assert(html.includes('06.01.2027') && html.includes('geschlossen'), `Missing visible January 6 closure: ${path}`)
+  if (path === '/' || path === '/kontakt') {
+    assert(mainContent.match(/06\.01\.2027 - Heilige Drei K[oö]nige<\/dt><dd[^>]*>Geschlossen<\/dd>/), `Missing visible January 6 date/closure: ${path}`)
+    assert(!mainContent.includes('Ab Montag, 4. Januar 2027'))
   }
   if (path === '/kontakt') {
     assert(html.includes('for="contact-name"') && html.includes('id="contact-name"') && html.toLowerCase().includes('autocomplete="name"'))
