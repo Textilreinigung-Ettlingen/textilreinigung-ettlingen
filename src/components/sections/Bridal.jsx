@@ -56,7 +56,7 @@ export default function Bridal() {
 
           <Reveal delay={0.3} className="mt-10 rounded-2xl border border-gold/20 bg-cream/[0.04] p-6">
             <p className="text-sm font-medium text-gold-light">
-              Optional: museale Aufbewahrungsbox
+              Optional: spezielle Aufbewahrungsbox
             </p>
             <p className="mt-2 text-sm leading-relaxed text-cream/70">
               Wenn Sie eine spezielle Aufbewahrungsbox für Ihr Brautkleid wünschen, sprechen Sie uns bei der Abgabe an. Möglichkeiten und Preis klären wir auf Anfrage.

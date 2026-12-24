@@ -13,7 +13,7 @@ export default function Footer() {
         <div className="md:col-span-4">
           <Logo />
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/60">
-            Annahmestelle für Business-Garderobe, Brautkleider und feine Textilien in Ettlingen. Persönliche Beratung, Abgabe und Abholung.
+            Annahmestelle für Business-Garderobe, Brautkleider und feine Textilien in Ettlingen. Persönliche Beratung, Abgabe und Abholung bei uns; die Reinigung erfolgt im Fachbetrieb.
           </p>
         </div>
 

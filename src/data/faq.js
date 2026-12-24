@@ -5,13 +5,13 @@ export const faqs = [
     id: 'dauer',
     question: 'Wie lange dauert eine Reinigung im Durchschnitt?',
     answer:
-      'Für die chemische Reinigung planen wir in der Regel 7 Werktage ein, für Wäsche (z. B. Bettwäsche, Handtücher, Großwäsche) rund 14 Werktage. Wenn es schneller gehen muss, bieten wir gegen Aufpreis einen Express-Service mit Fertigstellung zum nächsten Tag an.',
+      'Für die chemische Reinigung planen wir in der Regel 7 Werktage ein, für Wäsche (z. B. Bettwäsche, Handtücher, Großwäsche) rund 14 Werktage. Wenn es schneller gehen muss, klären wir mit dem Fachbetrieb, ob ein Express-Service bis zum nächsten Tag gegen Aufpreis für Ihre Textilien verfügbar ist.',
   },
   {
     id: 'express',
     question: 'Gibt es einen Express-Service, wenn es schnell gehen muss?',
     answer:
-      'Ja. Gegen einen Aufpreis reinigen wir viele Textilien im Express-Service bis zum nächsten Tag. Sprechen Sie uns dazu am besten direkt bei der Abgabe oder telefonisch an, damit wir die Machbarkeit für Ihr Stück kurz prüfen können.',
+      'Ein Express-Service bis zum nächsten Tag ist gegen Aufpreis je nach Textil und Verfügbarkeit möglich. Sprechen Sie uns bei der Abgabe oder telefonisch an, damit wir die Machbarkeit mit dem Fachbetrieb klären können.',
   },
   {
     id: 'teppich-abholung',
@@ -35,19 +35,19 @@ export const faqs = [
     id: 'brautkleid-dauer',
     question: 'Wie viel Vorlauf sollte ich für die Brautkleidreinigung einplanen?',
     answer:
-      'Wir empfehlen, das Kleid zeitnah nach der Hochzeit und mit ausreichend Vorlauf zu bringen — insbesondere wenn eine museale Aufbewahrung gewünscht ist. Sprechen Sie uns gerne frühzeitig an.',
+      'Wir empfehlen, das Kleid zeitnah nach der Hochzeit und mit ausreichend Vorlauf zu bringen — insbesondere wenn eine spezielle Aufbewahrung gewünscht ist. Sprechen Sie uns gerne frühzeitig an.',
   },
   {
     id: 'firmenkunden-termine',
     question: 'Bieten Sie feste Abholtermine für Firmenkunden an?',
     answer:
-      'Für Praxen, Kanzleien, Hotellerie und Gastronomie richten wir feste, wiederkehrende Abhol- und Lieferrhythmen ein — abgestimmt auf Ihr Volumen und Ihren Betriebsablauf.',
+      'Für Praxen, Kanzleien, Hotellerie und Gastronomie stimmen wir mögliche wiederkehrende Abhol- und Lieferrhythmen mit Ihnen ab.',
   },
   {
     id: 'material-besonderheiten',
     question: 'Was passiert, wenn ein Kleidungsstück besondere Pflege braucht?',
     answer:
-      'Seide, Leder, Leinen und Stücke mit empfindlichem Futter werden gesondert behandelt und materialgerecht gepflegt. Bei Unsicherheit beraten wir Sie bereits bei der Abgabe.',
+      'Bei Seide, Leder, Leinen oder Stücken mit empfindlichem Futter besprechen wir bei der Abgabe Material, Zustand und mögliche Pflegeleistungen im Fachbetrieb.',
   },
   {
     id: 'plastikfrei',

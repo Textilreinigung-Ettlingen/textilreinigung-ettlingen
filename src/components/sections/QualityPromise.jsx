@@ -8,8 +8,8 @@ export default function QualityPromise() {
     <section className="relative bg-ink py-28 text-cream md:py-36">
       <div className="container-premium">
         <SectionHeading
-          eyebrow="Qualitätsversprechen"
-          title="Unser Wort auf jedes Stück, das uns anvertraut wird."
+          eyebrow="Unser Service"
+          title="Darauf legen wir bei Beratung und Annahme Wert."
           align="center"
           className="mx-auto"
           light

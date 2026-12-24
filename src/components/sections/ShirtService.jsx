@@ -36,7 +36,7 @@ export default function ShirtService() {
       <div className="container-premium">
         <SectionHeading
           eyebrow="Hemdenservice"
-          title="Perfekt gepflegte Hemden, ohne darüber nachdenken zu müssen."
+          title="Hemdenservice passend zu Ihrem Alltag."
           subtitle="Mit unseren Abo-Karten sparen Sie pro Hemd und holen ab, wann es in Ihren Alltag passt — auf Bügel oder gelegt, ganz nach Wunsch."
         />
 
@@ -53,7 +53,7 @@ export default function ShirtService() {
             >
               {plan.featured && (
                 <span className="absolute -top-3 left-8 rounded-full bg-gold-gradient px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider2 text-ink">
-                  Beliebteste Wahl
+                  Paketpreis
                 </span>
               )}
               <h3 className="font-display text-xl font-medium text-cream">{plan.name}</h3>

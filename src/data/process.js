@@ -14,22 +14,22 @@ export const processSteps = [
   {
     step: '03',
     title: 'Reinigung',
-    description: 'Wir besprechen die passende Reinigungsleistung und informieren Sie zum weiteren Ablauf.',
+    description: 'Die Reinigung erfolgt im Fachbetrieb. Wir besprechen die passende Leistung und informieren Sie zum Ablauf.',
   },
   {
     step: '04',
-    title: 'Qualitätskontrolle',
-    description: 'Vor der Ausgabe prüfen wir jedes Textil ein zweites Mal auf Sauberkeit, Fall und Finish.',
-  },
-  {
-    step: '05',
     title: 'Veredelung',
     description: 'Auf Wunsch mit Premium Finish, Imprägnierung oder Handbügelservice — der letzte Schliff.',
   },
   {
+    step: '05',
+    title: 'Rückfragen vor der Ausgabe',
+    description: 'Offene Fragen zu Ihrem Reinigungsauftrag klären wir mit Ihnen vor der Abholung.',
+  },
+  {
     step: '06',
     title: 'Abholung & Lieferung',
-    description: 'Fertig zur Abholung bei uns oder direkt zu Ihnen geliefert — ganz wie es in Ihren Alltag passt.',
+    description: 'Abholung bei uns; Lieferung nach vorheriger Vereinbarung.',
   },
 ]
 
@@ -39,12 +39,12 @@ export const qualityPromises = [
     description: 'Ihre Fragen zur Pflege und zur Annahme besprechen wir persönlich.',
   },
   {
-    title: 'Materialschutz',
-    description: 'Jedes Textil wird nach seinem Material behandelt, nie nach Schema F.',
+    title: 'Materialgerechte Beratung',
+    description: 'Wir besprechen mit Ihnen Material, Zustand und die möglichen Pflegeleistungen.',
   },
   {
     title: 'Transparente Preise',
-    description: 'Klare Kalkulation ohne versteckte Kosten — vor der Reinigung wie danach.',
+    description: 'Unsere Preisliste enthält Richtwerte. Individuelle Preise klären wir bei Abgabe oder telefonisch.',
   },
   {
     title: 'Schadensfälle',
@@ -59,14 +59,14 @@ export const corporateIndustries = [
   },
   {
     title: 'Praxen & Kanzleien',
-    description: 'Arztkittel, Talare und repräsentative Berufskleidung — hygienisch und makellos.',
+    description: 'Textilpflege für Arztkittel, Talare und repräsentative Berufskleidung nach Absprache.',
   },
   {
     title: 'Hotels & Pensionen',
-    description: 'Zuverlässige Großwäsche mit festen Abhol- und Lieferzeiten.',
+    description: 'Großwäsche mit individuell abgestimmten Abhol- und Lieferzeiten.',
   },
   {
     title: 'Einzelhandel & Boutiquen',
-    description: 'Schaufenster- und Vorführware in stets makellosem Zustand.',
+    description: 'Textilpflege für Schaufenster- und Vorführware nach Abstimmung.',
   },
 ]

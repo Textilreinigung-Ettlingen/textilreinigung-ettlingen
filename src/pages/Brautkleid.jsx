@@ -12,7 +12,7 @@ export default function Brautkleid() {
       <PageHero
         eyebrow="Brautkleidreinigung"
         title="Brautkleidreinigung in Ettlingen"
-        subtitle="Vom ersten Tanz bis zur musealen Aufbewahrung — wir begleiten Ihr Brautkleid mit der Sorgfalt, die ein einmaliges Stück verdient."
+        subtitle="Vom ersten Tanz bis zur späteren Aufbewahrung: In unserer Annahmestelle beraten wir Sie zur Reinigung und Pflege Ihres Brautkleids."
         image="/images/premium-finish.webp"
         imagePosition="center 35%"
         links={[

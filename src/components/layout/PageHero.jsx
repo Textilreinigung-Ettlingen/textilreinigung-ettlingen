@@ -17,6 +17,9 @@ export default function PageHero({ eyebrow, title, subtitle, image, imagePositio
         />
       )}
       <NoiseOverlay opacity={0.05} />
+      {/* A base scrim combined with the existing gradient keeps text readable
+          even if the hero photograph is white behind the text. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/65" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/40" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink" />
 
@@ -34,7 +37,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imagePositio
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.1 }}
-          className="mt-6 max-w-2xl text-balance font-display text-4xl font-medium leading-[1.1] md:text-5xl lg:text-6xl"
+          className="mt-6 max-w-2xl text-balance font-display text-[clamp(1.75rem,8vw,2.25rem)] font-medium leading-[1.1] hyphens-auto [overflow-wrap:anywhere] sm:text-4xl md:text-5xl lg:text-6xl"
         >
           {title}
         </motion.h1>
@@ -43,7 +46,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imagePositio
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease, delay: 0.22 }}
-            className="mt-6 max-w-xl text-balance text-base leading-relaxed text-cream/70 md:text-lg"
+            className="mt-6 max-w-xl text-balance text-base leading-relaxed text-cream md:text-lg"
           >
             {subtitle}
           </motion.p>

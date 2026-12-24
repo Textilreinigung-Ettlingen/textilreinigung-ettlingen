@@ -25,6 +25,8 @@ export default function Hero() {
         <FabricScene />
       </Suspense>
       <NoiseOverlay opacity={0.05} />
+      {/* Preserve readable text and navigation even over the brightest animation frame. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/75" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/40" />
 
       <SeasonalDecoration />
@@ -79,9 +81,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease, delay: 0.45 }}
-          className="mt-7 max-w-xl text-balance text-base leading-relaxed text-cream/70 md:text-lg"
+          className="mt-7 max-w-xl text-balance text-base leading-relaxed text-cream md:text-lg"
         >
-          Ihre Annahmestelle für Textilreinigung in Ettlingen: Von Anzügen über Brautkleider bis zur Firmenwäsche beraten wir Sie zur passenden Pflege und nehmen Ihre Textilien entgegen.
+          Ihre Annahmestelle für Textilreinigung in Ettlingen: Von Anzügen über Brautkleider bis zur Firmenwäsche beraten wir Sie und nehmen Ihre Textilien entgegen. Die Reinigung erfolgt im Fachbetrieb.
         </motion.p>
 
         <motion.div
@@ -91,7 +93,7 @@ export default function Hero() {
           className="mt-10"
         >
           <CTAGroup />
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-cream/80">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-cream">
             <span>Durlacher Straße 23, 76275 Ettlingen</span>
             <Link to="/preise" className="font-medium text-gold-light underline underline-offset-4">Preise ansehen</Link>
             <Link to="/kontakt" className="font-medium text-gold-light underline underline-offset-4">Öffnungszeiten & Anfahrt</Link>

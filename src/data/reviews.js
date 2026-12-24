@@ -11,8 +11,8 @@ export const googleReviewUrl =
 
 export const brandQuotes = [
   {
-    quote: 'Wir behandeln jedes Kleidungsstück so, als wäre es unser eigenes.',
-    context: 'Unser Anspruch an jede Reinigung',
+    quote: 'Wir nehmen Ihre Textilien persönlich entgegen und beraten Sie zur passenden Pflege.',
+    context: 'Unser Anspruch an Annahme und Beratung',
   },
   {
     quote: 'Ein besonderes Kleid verdient besondere Aufmerksamkeit.',

@@ -15,7 +15,7 @@ export const services = [
     id: 'waescherei',
     title: 'Wäscherei',
     description:
-      'Groß- und Kleinwäsche mit professioneller Trocknung. Express-Optionen für alles, das keine Zeit hat zu warten.',
+      'Groß- und Kleinwäsche. Express-Optionen besprechen wir nach Bedarf und Verfügbarkeit.',
     from: 'ab 9,00 €',
     icon: 'wash',
   },
@@ -32,7 +32,7 @@ export const services = [
     id: 'teppich',
     title: 'Teppichreinigung',
     description:
-      'Orient- und Wollteppiche mit Abholung und Lieferung. Tiefenreinigung, die Farben und Fasern erhält statt strapaziert.',
+      'Orient- und Wollteppiche: Beratung zu Material, Zustand und möglichen Reinigungsleistungen. Abholung und Lieferung nach Vereinbarung.',
     from: 'auf Anfrage',
     icon: 'rug',
     href: '/teppichreinigung',
@@ -64,7 +64,7 @@ export const trustPoints = [
   },
   {
     title: 'Transparent',
-    description: 'Klare, offen einsehbare Preise ohne versteckte Aufschläge oder Überraschungen.',
+    description: 'Offen einsehbare Richtpreise. Individuelle Preise klären wir bei Abgabe oder telefonisch.',
     icon: 'tag',
   },
   {
@@ -83,7 +83,7 @@ export const trustPoints = [
 export const premiumServices = [
   {
     title: 'Premium Finish',
-    description: 'Veredelndes Pflegepaket für langlebigen Glanz und perfekten Fall Ihrer Textilien.',
+    description: 'Pflegepaket zur Veredelung Ihrer Textilien, abgestimmt auf Material und Zustand.',
     price: premiumPricing.finish,
     image: '/images/premium-finish.webp',
     alt: 'Fließende Seidenstoff-Textur mit sanftem Glanz',

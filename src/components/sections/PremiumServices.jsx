@@ -10,8 +10,8 @@ export default function PremiumServices() {
         <div className="lg:col-span-5">
           <SectionHeading
             eyebrow="Premium Services"
-            title="Der letzte Schliff, der den Unterschied macht."
-            subtitle="Veredelung ist kein Zusatz — sie ist Teil unseres Handwerksverständnisses. Diese Services heben Ihre Textilien über das Gewöhnliche hinaus."
+            title="Zusätzliche Pflegeleistungen für Ihre Textilien."
+            subtitle="Wir beraten Sie bei der Annahme zu Premium Finish, Handbügelservice und Imprägnierung. Welche Veredelung geeignet ist, hängt vom jeweiligen Textil ab."
             light
           />
           <Reveal delay={0.2}>

@@ -11,7 +11,7 @@ export default function Firmenkunden() {
       <PageHero
         eyebrow="Firmenkunden"
         title="Textilpflege für Firmenkunden in Ettlingen"
-        subtitle="Von der Arztpraxis bis zum Hotel: verlässliche Textilpflege im festen Rhythmus, diskret und in gleichbleibender Qualität."
+        subtitle="Von der Arztpraxis bis zum Hotel: Wir besprechen die Textilpflege und den passenden Rhythmus für Ihren Betrieb."
         image="/images/firmenkunden.webp"
         links={[
           { label: 'Leistungen im Überblick', to: '/leistungen' },

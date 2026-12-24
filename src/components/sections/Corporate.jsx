@@ -11,7 +11,7 @@ export default function Corporate() {
           <SectionHeading
             eyebrow="Firmenkunden"
             title="Verlässliche Textilpflege im Takt Ihres Betriebs."
-            subtitle="Für Praxen, Hotellerie, Gastronomie und Einzelhandel übernehmen wir Berufskleidung und Wäsche im festen Rhythmus — diskret, pünktlich und in gleichbleibender Qualität."
+            subtitle="Für Praxen, Hotellerie, Gastronomie und Einzelhandel organisieren wir die Annahme von Berufskleidung und Wäsche im abgestimmten Rhythmus."
           />
           <Reveal delay={0.2}>
             <div className="mt-10">

@@ -11,7 +11,7 @@ export default function Hemdenservice() {
       <PageHero
         eyebrow="Hemdenservice"
         title="Hemdenreinigung und Bügelservice in Ettlingen"
-        subtitle="Ob einzeln oder im Paket: Ihre Hemden sind bei uns in besten Händen, auf Bügel oder gelegt, ganz nach Ihrem Alltag."
+        subtitle="Ob einzeln oder im Paket: Hemden auf Bügel oder gelegt, passend zu Ihrem Alltag. Wir beraten Sie bei der Annahme."
         image="/images/hemdenservice.webp"
         links={[
           { label: 'Preisliste der Textilreinigung', to: '/preise' },

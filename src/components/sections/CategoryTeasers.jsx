@@ -15,7 +15,7 @@ const categories = [
   },
   {
     title: 'Hemdenservice',
-    description: 'Abo-Karten für perfekt gepflegte Hemden im Alltag.',
+    description: 'Hemdenservice mit Karten für Ihren Alltag, auf Bügel oder gelegt.',
     to: '/hemdenservice',
     span: 'lg:col-span-5',
     image: '/images/hemdenservice.webp',
@@ -24,7 +24,7 @@ const categories = [
   },
   {
     title: 'Firmenkunden',
-    description: 'Verlässliche Textilpflege im Rhythmus Ihres Betriebs.',
+    description: 'Textilpflege im abgestimmten Rhythmus Ihres Betriebs.',
     to: '/firmenkunden',
     span: 'lg:col-span-5',
     image: '/images/firmenkunden.webp',
@@ -40,7 +40,7 @@ export default function CategoryTeasers() {
         <SectionHeading
           eyebrow="Im Detail"
           title="Für jede Kategorie der richtige Anspruch."
-          subtitle="Drei Bereiche, die eigene Sorgfalt verdienen — jeder mit eigener Seite, eigenem Ablauf und eigenem Preisrahmen."
+          subtitle="Drei Bereiche mit weiteren Informationen zu Pflege, Leistungen und Beratung."
           light
         />
 

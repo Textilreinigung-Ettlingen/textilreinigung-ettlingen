@@ -81,8 +81,15 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   assert(!html.includes('<div id="root"></div>'))
   assert(!/style="[^"]*opacity:0(?:;|")/.test(html),'Invisible static content')
   assert(html.includes('Durlacher Str. 23')); assert(html.includes('07243 3644717'))
-  assert(!/Handarbeit|Handreinigung|Meisterhandwerk|seit Generationen|Versicherte Abwicklung|professionelle Abwicklung direkt/i.test(html), `Unverified operational claim: ${path}`)
+  assert(!/Handarbeit|Handreinigung|Meisterhandwerk|seit Generationen|Versicherte Abwicklung|professionelle Abwicklung direkt|Handwerksverständnis|prüfen wir jedes Textil ein zweites Mal|Tiefenreinigung, die Farben und Fasern erhält|perfektem Ergebnis|perfekten Fall|stets makellosem Zustand|gleichbleibender Qualität/i.test(html), `Unverified operational claim: ${path}`)
   assert(html.includes('Annahmestelle'), `Intake station identity missing: ${path}`)
+  assert(/Reinigung erfolgt im Fachbetrieb/i.test(html), `Cleaning provider disclosure missing: ${path}`)
+  if (path === '/') assert(mainContent.includes('bg-ink/75') && /Reinigung erfolgt im Fachbetrieb/i.test(mainContent), 'Startseite: contrast scrim and intake disclosure missing')
+  else assert(mainContent.includes('bg-ink/65'), `Hero contrast scrim missing: ${path}`)
+  if (['/','/brautkleid','/hemdenservice'].includes(path)) {
+    const processContent = mainContent.match(/<section id="ablauf"[\s\S]*?<\/section>/)?.[0] || ''
+    assert(processContent.includes('Veredelung') && processContent.indexOf('Veredelung') < processContent.indexOf('Rückfragen vor der Ausgabe'), `Incorrect process order: ${path}`)
+  }
   assert(html.includes('href="/impressum.html"') && html.includes('href="/datenschutz.html"'))
   assert(html.includes('href="/teppichreinigung"'))
   assert(html.includes('href="/versicherungsschaeden"'))

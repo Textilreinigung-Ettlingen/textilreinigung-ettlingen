@@ -10,7 +10,7 @@ export default function Reviews() {
         <SectionHeading
           eyebrow="Vertrauen"
           title="Was uns antreibt — und wo Sie es nachlesen können."
-          subtitle="Persönliche Beratung, sorgfältige Pflege und transparente Preise. Lesen Sie die Erfahrungen unserer Kundinnen und Kunden direkt bei Google."
+          subtitle="Persönliche Beratung und offen einsehbare Richtpreise. Lesen Sie die Erfahrungen unserer Kundinnen und Kunden direkt bei Google."
           align="center"
           className="mx-auto"
         />

@@ -8,7 +8,7 @@ export default function Process() {
       <div className="container-premium">
         <SectionHeading
           eyebrow="Ablauf"
-          title="Sechs Schritte zwischen Abgabe und perfektem Ergebnis."
+          title="Sechs Schritte von der Abgabe bis zur Abholung."
           light
         />
 
