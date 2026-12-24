@@ -23,7 +23,7 @@ export default function Leistungen() {
       />
       <Services />
       <QualityPromise />
-      <FAQ />
+      <FAQ ids={['dauer', 'express', 'material-besonderheiten']} eyebrow="Fragen zur Textilpflege" title="Dauer, Express-Service und besondere Materialien." />
     </>
   )
 }

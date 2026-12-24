@@ -24,7 +24,7 @@ export default function Home() {
       <Process />
       <QualityPromise />
       <Reviews />
-      <FAQ />
+      <FAQ ids={['schaden', 'plastikfrei']} />
       <ContactCTA />
     </>
   )

@@ -29,7 +29,7 @@ export default function Teppichreinigung() {
           </div>
         </div>
       </section>
-      <FAQ ids={['teppich-abholung']} eyebrow="Häufige Fragen" title="Teppiche abholen und liefern lassen" />
+      <FAQ ids={['teppich-abholung', 'teppich-groesse', 'teppich-material']} eyebrow="Häufige Fragen" title="Maße, Material und Abholung" />
     </>
   )
 }

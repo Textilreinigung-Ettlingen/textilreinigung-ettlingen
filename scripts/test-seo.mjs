@@ -5,6 +5,7 @@ import { seasonAt } from '../src/data/seasonal.js'
 import { holidayHours, holidayNoticeEnds } from '../src/data/business.js'
 import { premiumPricing, pricingCategories } from '../src/data/pricing.js'
 import { premiumServices, insuranceServiceCopy } from '../src/data/services.js'
+import { faqs } from '../src/data/faq.js'
 const seasonCases = [
   ['2026-11-24T23:59:59+01:00', null],
   ['2026-11-25T00:00:00+01:00', 'christmas'],
@@ -57,6 +58,18 @@ assert.equal(priceItems['Handgeb\u00fcgelt'], premiumServices[1].price)
 assert(premiumServices[2].priceLines.includes(`${priceItems['Nur Impr\u00e4gnieren, ohne Reinigung']} ohne Reinigung`))
 assert(premiumServices[2].priceLines.includes(`${priceItems['Impr\u00e4gnierung zus\u00e4tzlich zur Reinigung']} zus\u00e4tzlich zur Reinigung`))
 assert.equal(insuranceServiceCopy, 'Wir beraten vorab und wickeln Versicherungssch\u00e4den direkt mit der Versicherung ab.')
+const expectedFAQ = {
+  '/': ['schaden','plastikfrei'],
+  '/leistungen': ['dauer','express','material-besonderheiten'],
+  '/brautkleid': ['brautkleid-hand','brautkleid-dauer','brautkleid-vorbereitung','brautkleid-preis'],
+  '/hemdenservice': ['hemden-karte','hemden-finish','hemden-flecken'],
+  '/firmenkunden': ['firmenkunden-termine','firmenkunden-anfrage','firmenkunden-preis','firmenkunden-praxis'],
+  '/teppichreinigung': ['teppich-abholung','teppich-groesse','teppich-material'],
+  '/versicherungsschaeden': ['schaden-vor-abgabe','schaden-versicherung','schaden-umfang'],
+}
+assert.equal(new Set(faqs.map(faq => faq.id)).size, faqs.length)
+assert.equal(Object.values(expectedFAQ).flat().length, faqs.length, 'No duplicate FAQ placement')
+assert.equal(new Set(Object.values(expectedFAQ).flat()).size, faqs.length, 'Questions must be assigned uniquely to service pages')
 const titles = new Set(), descriptions = new Set()
 const sitemap = await readFile('dist/sitemap.xml','utf8')
 for (const [path,meta] of Object.entries(routeMeta)) {
@@ -73,6 +86,16 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   const h1 = html.match(/<h1(?:\s[^>]*|)>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, '')
   assert(h1?.includes(h1Topics[path]), `H1 must describe the actual local service: ${path}`)
   const mainContent = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || ''
+  const visibleFaq = [...mainContent.matchAll(/<summary\b[^>]*>[\s\S]*?<\/summary>/g)].map(match => match[0])
+  assert.equal(visibleFaq.length, (expectedFAQ[path] || []).length, `Unexpected FAQ count: ${path}`)
+  for (const id of expectedFAQ[path] || []) {
+    const faq = faqs.find(item => item.id === id)
+    assert(visibleFaq.some(item => item.includes(faq.question)), `Missing specific FAQ ${id} on ${path}`)
+  }
+  if (path === '/leistungen') assert(mainContent.includes('7 Werktage') && mainContent.includes('14 Werktage') && mainContent.includes('Verfügbarkeit'))
+  if (path === '/brautkleid') assert(mainContent.includes('Richtwert ab 195,00 €'))
+  if (path === '/hemdenservice') assert(mainContent.includes('20,00') && mainContent.includes('66,00'))
+  if (path !== '/') assert(!mainContent.includes('<section id="ablauf"'), `Generic process is duplicated: ${path}`)
   for (const link of contextualLinks[path] || []) {
     assert(mainContent.includes(`href="${link}"`), `Missing contextual link ${path} -> ${link}`)
     assert(Object.hasOwn(routeMeta, link), `Unknown linked route ${link}`)
@@ -86,7 +109,7 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   assert(/Reinigung erfolgt im Fachbetrieb/i.test(html), `Cleaning provider disclosure missing: ${path}`)
   if (path === '/') assert(mainContent.includes('bg-ink/75') && /Reinigung erfolgt im Fachbetrieb/i.test(mainContent), 'Startseite: contrast scrim and intake disclosure missing')
   else assert(mainContent.includes('bg-ink/65'), `Hero contrast scrim missing: ${path}`)
-  if (['/','/brautkleid','/hemdenservice'].includes(path)) {
+  if (path === '/') {
     const processContent = mainContent.match(/<section id="ablauf"[\s\S]*?<\/section>/)?.[0] || ''
     assert(processContent.includes('Veredelung') && processContent.indexOf('Veredelung') < processContent.indexOf('Rückfragen vor der Ausgabe'), `Incorrect process order: ${path}`)
   }

@@ -20,7 +20,7 @@ export default function Firmenkunden() {
       />
       <Corporate />
       <FAQ
-        ids={['firmenkunden-termine', 'material-besonderheiten']}
+        ids={['firmenkunden-termine', 'firmenkunden-anfrage', 'firmenkunden-preis', 'firmenkunden-praxis']}
         eyebrow="Fragen von Firmenkunden"
         title="Was Sie vor der Zusammenarbeit wissen sollten."
       />

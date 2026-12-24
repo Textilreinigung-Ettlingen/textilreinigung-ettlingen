@@ -1,7 +1,6 @@
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import PageHero from '../components/layout/PageHero'
 import Bridal from '../components/sections/Bridal'
-import Process from '../components/sections/Process'
 import FAQ from '../components/sections/FAQ'
 
 export default function Brautkleid() {
@@ -21,11 +20,10 @@ export default function Brautkleid() {
         ]}
       />
       <Bridal />
-      <Process />
       <FAQ
-        ids={['brautkleid-hand', 'brautkleid-dauer', 'material-besonderheiten']}
+        ids={['brautkleid-hand', 'brautkleid-dauer', 'brautkleid-vorbereitung', 'brautkleid-preis']}
         eyebrow="Fragen zum Brautkleid"
-        title="Was Bräute uns am häufigsten fragen."
+        title="Häufige Fragen zur Brautkleidreinigung."
       />
     </>
   )

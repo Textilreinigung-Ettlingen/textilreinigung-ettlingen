@@ -3,6 +3,7 @@ import { Flame, Droplets, ShieldCheck, ClipboardList, ArrowUpRight } from 'lucid
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import PageHero from '../components/layout/PageHero'
 import CTAGroup from '../components/ui/CTAGroup'
+import FAQ from '../components/sections/FAQ'
 import { insuranceServiceCopy } from '../data/services'
 
 const causes = [
@@ -92,6 +93,7 @@ export default function Versicherungsschaeden() {
           </aside>
         </div>
       </section>
+      <FAQ ids={['schaden-vor-abgabe', 'schaden-versicherung', 'schaden-umfang']} eyebrow="Fragen zu Versicherungsschäden" title="Das sollten Sie vor der Abgabe wissen." />
       <section className="border-t border-cream/10 bg-ink-800 py-16 text-cream md:py-24">
         <div className="container-premium">
           <h2 className="font-display text-3xl font-medium md:text-4xl">Sprechen Sie uns persönlich an.</h2>
