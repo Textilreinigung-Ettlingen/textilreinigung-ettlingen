@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { Component, lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
@@ -11,19 +11,36 @@ const FabricScene = lazy(() => import('../three/FabricScene'))
 
 const ease = [0.16, 1, 0.3, 1]
 
+function FabricFallback() {
+  return (
+    <div
+      className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#3C3F46_0%,#15161A_70%)]"
+      aria-hidden="true"
+    />
+  )
+}
+
+// Decorative WebGL must never take down the interactive page.
+class FabricErrorBoundary extends Component {
+  state = { hasError: false }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    return this.state.hasError ? <FabricFallback /> : this.props.children
+  }
+}
+
 export default function Hero() {
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink">
-      <Suspense
-        fallback={
-          <div
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#3C3F46_0%,#15161A_70%)]"
-            aria-hidden="true"
-          />
-        }
-      >
-        <FabricScene />
-      </Suspense>
+      <FabricErrorBoundary>
+        <Suspense fallback={<FabricFallback />}>
+          <FabricScene />
+        </Suspense>
+      </FabricErrorBoundary>
       <NoiseOverlay opacity={0.05} />
       {/* Preserve readable text and navigation even over the brightest animation frame. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/75" />
