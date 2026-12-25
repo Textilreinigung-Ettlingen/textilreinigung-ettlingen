@@ -31,6 +31,15 @@ await mkdir('dist/prerender',{recursive:true})
 for (const [path,meta] of Object.entries(routeMeta)) {
   const url=SITE_URL+path
   let page=base.replace(/<title>[^<]*<\/title>/,`<title>${esc(meta.title)}</title>`).replace(/(<link rel="canonical" href=")[^"]*("\s*\/?>)/,(_,a,b)=>a+url+b)
+  // Google's site-name signal belongs to the domain's canonical homepage.
+  if (path === '/') {
+    page = page.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open, json, close) => {
+      const data = JSON.parse(json)
+      const business = data['@graph'].find(item => item['@type'] === 'DryCleaningOrLaundry')
+      data['@graph'].push({ '@type': 'WebSite', name: business.name, url })
+      return open + JSON.stringify(data) + close
+    })
+  }
   for (const [selector,value] of [['name="description"',meta.description],['property="og:title"',meta.title],['property="og:description"',meta.description],['property="og:url"',url],['name="twitter:title"',meta.title],['name="twitter:description"',meta.description]]) page=tag(page,selector,value)
   const markup=visibleMarkup(render(path))
   if (!markup.includes('<h1') || !markup.includes('<main') || markup.length<3000) throw new Error('Missing page content: '+path)

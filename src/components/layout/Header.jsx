@@ -27,22 +27,56 @@ export default function Header() {
 
   useEffect(() => {
     if (!menuOpen) return undefined
+    const header = headerRef.current
+    if (!header) return undefined
     const root = document.documentElement
     const previousOverflow = root.style.overflow
     root.style.overflow = 'hidden'
     const desktop = window.matchMedia('(min-width: 1440px)')
-    const closeOnEscape = (event) => {
-      if (event.key !== 'Escape') return
-      setMenuOpen(false)
-      menuButtonRef.current?.focus()
+
+    // The full-screen menu obscures the page. Keep those siblings out of
+    // both the accessibility tree and the keyboard tab order while open.
+    const background = Array.from(header.parentElement?.children || [])
+      .filter((element) => element !== header && element instanceof HTMLElement && 'inert' in element)
+      .map((element) => [element, element.inert])
+    background.forEach(([element]) => { element.inert = true })
+    menuButtonRef.current?.focus({ preventScroll: true })
+
+    const onMenuKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus({ preventScroll: true })
+      } else if (event.key === 'Tab' && !event.defaultPrevented && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        const focusable = Array.from(header.querySelectorAll('a[href], button:not([disabled]), [tabindex]'))
+          .filter((element) => element.tabIndex >= 0 && !element.closest('[inert]') &&
+            element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible')
+        if (!focusable.length) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        const active = document.activeElement
+        const leavingMenu = !focusable.includes(active) ||
+          (event.shiftKey ? active === first : active === last)
+        if (leavingMenu) {
+          event.preventDefault()
+          const target = event.shiftKey ? last : first
+          target.focus()
+        }
+      }
     }
-    window.addEventListener('keydown', closeOnEscape)
-    const closeOnDesktop = (event) => { if (event.matches) setMenuOpen(false) }
+    window.addEventListener('keydown', onMenuKeyDown)
+    const closeOnDesktop = (event) => {
+      if (!event.matches) return
+      setMenuOpen(false)
+      // The breakpoint hides the former mobile focus target before the
+      // media-query event may run. Move focus to the still-visible logo.
+      header.querySelector('a[href="/"]')?.focus({ preventScroll: true })
+    }
     desktop.addEventListener('change', closeOnDesktop)
     return () => {
+      background.forEach(([element, previousInert]) => { element.inert = previousInert })
       root.style.overflow = previousOverflow
       desktop.removeEventListener('change', closeOnDesktop)
-      window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('keydown', onMenuKeyDown)
     }
   }, [menuOpen])
 
@@ -170,7 +204,7 @@ export default function Header() {
           type="button"
           aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
           aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
+          aria-controls={menuOpen ? 'mobile-navigation' : undefined}
           ref={menuButtonRef}
           onClick={() => setMenuOpen((v) => !v)}
           className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors min-[1440px]:hidden"

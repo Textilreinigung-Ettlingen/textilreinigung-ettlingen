@@ -120,6 +120,9 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   for(const data of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     const parsed = JSON.parse(data[1]);
     const localBusiness = parsed['@graph'].find(item => item['@type'] === 'DryCleaningOrLaundry')
+    const websites = parsed['@graph'].filter(item => item['@type'] === 'WebSite')
+    assert.deepEqual(websites, path === '/' ? [{ '@type': 'WebSite', name: localBusiness.name, url: SITE_URL + '/' }] : [])
+
     assert.deepEqual(localBusiness.specialOpeningHoursSpecification.map(day => [day.validFrom, day.opens, day.closes]), expectedHolidayHours)
     assert(localBusiness.specialOpeningHoursSpecification.every(day => day.validFrom === day.validThrough))
     const insurance = localBusiness.hasOfferCatalog.itemListElement.find(offer => offer.itemOffered.name === 'Versicherungssch\u00e4den').itemOffered
