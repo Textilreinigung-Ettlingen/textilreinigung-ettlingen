@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense } from 'react'
+import { Component, lazy, Suspense, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
@@ -20,6 +20,19 @@ function FabricFallback() {
   )
 }
 
+// Check the browser before requesting the optional 3D bundle.
+function canLoadFabricScene() {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    const gl = document.createElement('canvas').getContext('webgl2')
+    if (!gl) return false
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return true
+  } catch {
+    return false
+  }
+}
+
 // Decorative WebGL must never take down the interactive page.
 class FabricErrorBoundary extends Component {
   state = { hasError: false }
@@ -34,13 +47,21 @@ class FabricErrorBoundary extends Component {
 }
 
 export default function Hero() {
+  const [fabricEnabled, setFabricEnabled] = useState(false)
+
+  useEffect(() => {
+    setFabricEnabled(canLoadFabricScene())
+  }, [])
+
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink">
-      <FabricErrorBoundary>
-        <Suspense fallback={<FabricFallback />}>
-          <FabricScene />
-        </Suspense>
-      </FabricErrorBoundary>
+      {fabricEnabled ? (
+        <FabricErrorBoundary>
+          <Suspense fallback={<FabricFallback />}>
+            <FabricScene />
+          </Suspense>
+        </FabricErrorBoundary>
+      ) : <FabricFallback />}
       <NoiseOverlay opacity={0.05} />
       {/* Preserve readable text and navigation even over the brightest animation frame. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/75" />
