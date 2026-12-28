@@ -9,6 +9,9 @@
 export const googleReviewUrl =
   'https://maps.google.com/maps?cid=15111201641179252062'
 
+// Last verified Google review summary, not a live API request.
+export const googleReviewSnapshot = Object.freeze({ rating: 5.0, count: 22, verifiedOn: '2026-12-28' })
+
 export const brandQuotes = [
   {
     quote: 'Wir nehmen Ihre Textilien persönlich entgegen und beraten Sie zur passenden Pflege.',

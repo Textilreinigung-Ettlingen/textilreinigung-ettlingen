@@ -1,10 +1,13 @@
 import { ArrowUpRight, Star } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import Odometer from '../ui/Odometer'
-import { googleReviewUrl, brandQuotes } from '../../data/reviews'
+import { googleReviewUrl, googleReviewSnapshot, brandQuotes } from '../../data/reviews'
 
 // Links der belegte Google-Stand als große Zahl, rechts die eigenen Grundsätze (keine Kundenstimmen).
 export default function Reviews() {
+  const { rating, count, verifiedOn } = googleReviewSnapshot
+  const displayRating = rating.toFixed(1).replace('.', ',')
+  const displayDate = verifiedOn.split('-').reverse().join('.')
   return (
     <section className="section bg-ink-800">
       <div className="wrap">
@@ -16,8 +19,8 @@ export default function Reviews() {
 
         <div className="grid-12 mt-14 gap-y-14 lg:mt-20">
           <div className="col-span-12 md:col-span-5">
-            <div aria-hidden="true" className="font-display text-[clamp(6.5rem,17vw,14rem)] font-light leading-none tracking-[-0.03em] text-gold-light"><Odometer value="4,7" enter /></div>
-            <p className="num mt-4 text-lg"><strong className="font-medium text-gold-light">4,7 von 5 Sternen</strong> aus 24 Google-Bewertungen <span className="block text-[0.9375rem] text-cream/80">(Stand 22.12.2026)</span></p>
+            <div aria-hidden="true" className="font-display text-[clamp(6.5rem,17vw,14rem)] font-light leading-none tracking-[-0.03em] text-gold-light"><Odometer value={displayRating} enter /></div>
+            <p className="num mt-4 text-lg"><strong className="font-medium text-gold-light">{displayRating} von 5 Sternen</strong> aus {count} Google-Bewertungen <span className="block text-[0.9375rem] text-cream/80">(Stand {displayDate})</span></p>
             <a href={googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-line mt-6 !whitespace-normal py-3 text-left">
               <Star className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
               Echte Google Bewertungen ansehen
