@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/test-seo.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/exclude-render-inputs.mjs && node scripts/prerender.mjs && node scripts/test-seo.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "test:seo": "node scripts/test-seo.mjs"

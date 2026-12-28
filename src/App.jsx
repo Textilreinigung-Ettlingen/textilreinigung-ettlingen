@@ -1,9 +1,13 @@
+import { useEffect, useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/layout/Header'
+
 import Footer from './components/layout/Footer'
 import StickyMobileCTA from './components/layout/StickyMobileCTA'
 import ScrollToTop from './components/layout/ScrollToTop'
-import { useSmoothScroll } from './hooks/useSmoothScroll'
+import Panel from './components/merkliste/Panel'
+import Toasts from './components/merkliste/Toasts'
+import { usePanel } from './lib/merkliste'
 
 import Home from './pages/Home'
 import Leistungen from './pages/Leistungen'
@@ -17,19 +21,17 @@ import Versicherungsschaeden from './pages/Versicherungsschaeden'
 import NotFound from './pages/NotFound'
 
 export default function App() {
-  useSmoothScroll()
-
   return (
     <>
       <ScrollToTop />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-cream"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-night focus:px-5 focus:py-3 focus:text-sm focus:text-ivory"
       >
         Zum Inhalt springen
       </a>
       <Header />
-      <main id="main" className="pb-16 lg:pb-0">
+      <main id="main" tabIndex={-1} className="pt-[var(--head)]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/leistungen" element={<Leistungen />} />
@@ -45,6 +47,21 @@ export default function App() {
       </main>
       <Footer />
       <StickyMobileCTA />
+      <LocalTools />
+    </>
+  )
+}
+
+// Merkliste und Meldungen brauchen JavaScript und stehen deshalb nicht im vorgerenderten HTML
+function LocalTools() {
+  const [ready, setReady] = useState(false)
+  const open = usePanel()
+  useEffect(() => setReady(true), [])
+  if (!ready) return null
+  return (
+    <>
+      <Panel />
+      {!open && <Toasts />}
     </>
   )
 }

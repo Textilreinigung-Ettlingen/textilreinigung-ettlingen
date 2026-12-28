@@ -86,7 +86,11 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   const h1 = html.match(/<h1(?:\s[^>]*|)>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, '')
   assert(h1?.includes(h1Topics[path]), `H1 must describe the actual local service: ${path}`)
   const mainContent = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || ''
-  const visibleFaq = [...mainContent.matchAll(/<summary\b[^>]*>[\s\S]*?<\/summary>/g)].map(match => match[0])
+  const summaries = [...mainContent.matchAll(/<summary\b[^>]*>[\s\S]*?<\/summary>/g)].map(match => match[0])
+  const visibleFaq = summaries.filter(item => !item.includes('Mehr zu unserem Kleidersack'))
+  assert.equal(summaries.length-visibleFaq.length,path==='/'?1:0,'Only the new plastic-free information tile may use a non-FAQ summary')
+  if(path==='/') assert(mainContent.includes('id="plastikfrei"') && mainContent.includes('Bewusst plastikfrei — für ein sauberes Ettlingen.') && mainContent.includes('/images/preise.webp'), 'Plastic-free text and image must be on the home page')
+  if(path==='/preise') assert(mainContent.includes('href="/#plastikfrei"'), 'Price page must link to the relocated information')
   assert.equal(visibleFaq.length, (expectedFAQ[path] || []).length, `Unexpected FAQ count: ${path}`)
   for (const id of expectedFAQ[path] || []) {
     const faq = faqs.find(item => item.id === id)
@@ -107,8 +111,8 @@ for (const [path,meta] of Object.entries(routeMeta)) {
   assert(!/Handarbeit|Handreinigung|Meisterhandwerk|seit Generationen|Versicherte Abwicklung|professionelle Abwicklung direkt|Handwerksverständnis|prüfen wir jedes Textil ein zweites Mal|Tiefenreinigung, die Farben und Fasern erhält|perfektem Ergebnis|perfekten Fall|stets makellosem Zustand|gleichbleibender Qualität/i.test(html), `Unverified operational claim: ${path}`)
   assert(html.includes('Annahmestelle'), `Intake station identity missing: ${path}`)
   assert(/Reinigung erfolgt im Fachbetrieb/i.test(html), `Cleaning provider disclosure missing: ${path}`)
-  if (path === '/') assert(mainContent.includes('bg-ink/75') && /Reinigung erfolgt im Fachbetrieb/i.test(mainContent), 'Startseite: contrast scrim and intake disclosure missing')
-  else assert(mainContent.includes('bg-ink/65'), `Hero contrast scrim missing: ${path}`)
+  if (path === '/') assert(mainContent.includes('filmstudio-grade') && /Reinigung erfolgt im Fachbetrieb/i.test(mainContent), 'Startseite: contrast scrim and intake disclosure missing')
+  else assert(mainContent.includes('filmstudio-grade'), `Hero contrast scrim missing: ${path}`)
   if (path === '/') {
     const processContent = mainContent.match(/<section id="ablauf"[\s\S]*?<\/section>/)?.[0] || ''
     assert(processContent.includes('Veredelung') && processContent.indexOf('Veredelung') < processContent.indexOf('Rückfragen vor der Ausgabe'), `Incorrect process order: ${path}`)

@@ -2,36 +2,23 @@ import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
 import CTAGroup from '../ui/CTAGroup'
 import { business } from '../../data/business'
+import logoFull from '../../assets/logo-full-web.png'
 
 export default function ContactCTA() {
   return (
-    <section className="relative bg-ink py-28 md:py-36">
-      <div className="container-premium text-center">
-        <Reveal className="mx-auto max-w-2xl">
-          <span className="eyebrow justify-center">
-            <span className="h-px w-6 bg-gold-light" />
-            Kontakt
-          </span>
-          <h2 className="mt-5 text-balance font-display text-3xl font-medium leading-[1.1] text-cream md:text-4xl lg:text-5xl">
-            Bringen Sie vorbei, was Ihnen wichtig ist.
-          </h2>
-          <p className="mt-5 text-balance leading-relaxed text-cream/70 md:text-lg">
+    <section className="on-stage section relative overflow-hidden bg-night">
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_0%,rgba(176,138,62,0.2),transparent_70%)]" />
+      <div className="wrap relative text-center">
+        <Reveal group>
+          <img src={logoFull} alt="Textilreinigung Ettlingen" loading="lazy" className="mx-auto h-28 w-auto object-contain md:h-40" />
+          <p className="label mt-10">Kontakt</p>
+          <h2 className="h-section mx-auto mt-3 max-w-[16em]">Bringen Sie vorbei, was Ihnen wichtig ist.</h2>
+          <p className="lead mx-auto mt-5 text-cream/85">
             {business.street}, {business.zip} {business.city} — rufen Sie an, schreiben Sie
             uns per WhatsApp oder besuchen Sie uns direkt.
           </p>
-        </Reveal>
-
-        <Reveal delay={0.15} className="mt-9 flex justify-center">
-          <CTAGroup />
-        </Reveal>
-
-        <Reveal delay={0.25} className="mt-6">
-          <Link
-            to="/kontakt"
-            className="text-sm font-medium text-cream/60 underline-offset-4 hover:text-gold-light hover:underline"
-          >
-            Zur vollständigen Kontaktseite mit Karte & Formular →
-          </Link>
+          <CTAGroup className="mt-9 justify-center" />
+          <Link to="/kontakt" className="link mt-4 inline-flex min-h-11 items-center text-[0.9375rem]">Zur vollständigen Kontaktseite mit Karte & Formular</Link>
         </Reveal>
       </div>
     </section>

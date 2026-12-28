@@ -1,0 +1,29 @@
+/* V7: coherent optical film treatment, no faceted model placeholders. */
+.cinema-stage.stage{background:#101214;isolation:isolate;overflow:hidden}
+.cinema-pictures,.cinema-canvas,.cinema-vignette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cinema-pictures img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus) var(--pos-y);opacity:0;transform:scale(var(--zoom));transform-origin:var(--focus) var(--pos-y);transition:opacity 1.55s cubic-bezier(.33,0,.2,1);animation:cinema-drift 9s ease-in-out infinite alternate;animation-play-state:paused}
+.cinema-pictures img[data-active=true]{opacity:1;animation-play-state:running}
+.cinema-stage[data-moving=false] .cinema-pictures img{animation-play-state:paused;transition:none}
+@keyframes cinema-drift{from{transform:scale(var(--zoom)) translate3d(0,0,0)}to{transform:scale(calc(var(--zoom)*1.07)) translate3d(-1.1%,.4%,0)}}
+.cinema-canvas{display:block;opacity:0;transition:opacity .4s ease}
+.cinema-stage[data-film=webgl] .cinema-canvas{opacity:1}
+.cinema-vignette{z-index:2;background:linear-gradient(0deg,#101214 0%,#10121485 9%,transparent 34%),linear-gradient(90deg,#101214 0%,transparent 12%,transparent 94%,#1012146b 100%);box-shadow:inset 0 0 36px #10121455}
+.cinema-caption{position:absolute;bottom:19px;left:clamp(16px,3vw,48px);z-index:3;max-width:65%;animation:cinema-caption .65s cubic-bezier(.22,.65,.3,1) both;text-shadow:0 2px 12px #101214}
+.cinema-caption span{display:block;font:500 .62rem/1.5 Inter,Arial,sans-serif;letter-spacing:.18em;color:#e7d3a6}
+.cinema-caption strong{display:block;font:400 clamp(1.05rem,1.4vw,1.65rem)/1.2 Fraunces,Georgia,serif;color:#f3ebdb;margin-top:3px}
+@keyframes cinema-caption{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.cinema-stage-pause{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid #e7d3a650;color:#ead6a9;background:#101214dc;backdrop-filter:blur(8px);font-size:.77rem;transition:background .22s;color:#e7d3a6}
+.cinema-stage-pause:hover{background:#ead6a9;color:#171719}.cinema-stage-pause:focus-visible{outline:2px solid #fff0d0;outline-offset:3px}
+.cinema-stage[data-scene=hemden] .cinema-caption{left:auto;right:24px;text-align:right}.cinema-stage[data-scene=schaden] .cinema-caption{bottom:68px;left:50%;transform:translateX(-50%);text-align:center;animation:none}.cinema-stage[data-scene=schaden] .cinema-vignette{background:linear-gradient(0deg,#101214 0%,transparent 30%),linear-gradient(90deg,#101214 0%,#101214b5 16%,transparent 35%,transparent 65%,#101214b5 84%,#101214 100%)}
+.nova-page-hero,.nova-services-hero,.nova-price-hero,.nova-shirt-hero,.nova-business-hero,.nova-carpet-track{background:#101214}
+.nova-page-model .cinema-stage,.nova-services-stage .cinema-stage,.nova-business-art .cinema-stage{background:#101214}
+.nova-price-stage{height:clamp(290px,32vw,440px)}
+@media(max-width:1023px){.cinema-stage .cinema-vignette{background:linear-gradient(180deg,#101214 0%,transparent 10%,transparent 65%,#101214b9 88%,#101214 100%)}.cinema-stage-pause{width:44px;min-height:44px;padding:0}.cinema-stage-pause span{display:none}.cinema-caption{bottom:14px;left:20px;max-width:76%}.cinema-caption strong{font-size:1.04rem}.cinema-caption span{font-size:.54rem}.cinema-stage[data-scene=hemden] .cinema-caption{left:20px;right:auto;text-align:left}.cinema-stage[data-scene=schaden] .cinema-caption{left:20px;bottom:14px;transform:none;text-align:left}.nova-price-stage{height:clamp(260px,64vw,370px)}.nova-page-model{height:clamp(300px,78vw,520px)}.nova-services-stage{height:clamp(285px,76vw,480px)}.nova-shirt-art{height:clamp(300px,76vw,490px)}.nova-business-art{height:clamp(300px,76vw,500px)}}
+@media(prefers-reduced-motion:reduce){.cinema-caption{animation:none}}
+.nova-damage-film{background:#101214}
+.nova-damage-art{height:clamp(320px,42vw,550px)}
+.nova-damage-copy{position:relative;padding-top:20px}
+.cinema-stage[data-scene=schaden] .cinema-vignette{background:linear-gradient(0deg,#101214,transparent 28%),linear-gradient(90deg,#101214 0%,transparent 18%,transparent 90%,#101214 100%)}
+.cinema-stage[data-scene=schaden] .cinema-caption{bottom:20px;left:var(--edge);text-align:left;transform:none}
+@media(min-width:1200px){.nova-damage-film{display:grid;grid-template-columns:1fr 1.1fr;align-items:center}.nova-damage-art{grid-column:2;grid-row:1;height:100%;min-height:450px}.nova-damage-copy{grid-column:1;grid-row:1;max-width:none;padding:38px 24px 38px var(--edge)}.nova-damage-copy>div.grid{grid-template-columns:1fr;gap:22px}}
+@media(max-width:1023px){.nova-damage-art{height:clamp(285px,76vw,480px)}.cinema-stage[data-scene=schaden] .cinema-caption{left:20px;bottom:15px}}

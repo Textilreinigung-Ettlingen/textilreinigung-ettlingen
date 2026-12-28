@@ -5,8 +5,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#15161A" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151719" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <title>Textilreinigung Ettlingen | Premium Reinigung für Mode, Braut & Business</title>
     <meta name="description" content="Textilreinigung Ettlingen – Annahmestelle für Textilreinigung, Brautkleider, Teppiche und Hemden in der Durlacher Str. 23 in Ettlingen. Persönliche Beratung." />
@@ -28,11 +28,18 @@
     <meta name="twitter:description" content="Annahmestelle für Textilreinigung in Ettlingen bei Karlsruhe. Business-Kleidung, Brautkleider, Teppiche und mehr." />
     <meta name="twitter:image" content="https://textilreinigung-ettlingen.de/og-image.jpg" />
 
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="geo.placename" content="Ettlingen" />
     <meta name="geo.region" content="DE-BW" />
 
+    <!-- Die beiden lateinischen Hauptschnitte früh laden, damit Überschrift und Text ohne Schriftwechsel erscheinen -->
+    <link rel="preload" href="/fonts/460720442a1e802a.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/7607354f1c7c3aff.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <!-- Gespeicherte helle Ansicht vor dem ersten Bild setzen. Rein lokal, ohne Übertragung. -->
+    <script>
+      try { if (localStorage.getItem('te-ansicht') === 'ivory') document.documentElement.dataset.theme = 'ivory' } catch (e) { /* Speicher gesperrt */ }
+    </script>
 
     <script type="application/ld+json">
     {

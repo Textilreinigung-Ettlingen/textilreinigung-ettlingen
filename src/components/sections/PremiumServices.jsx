@@ -1,51 +1,39 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
-import SectionHeading from '../ui/SectionHeading'
+import DepthCarousel from '../ui/DepthCarousel'
 import { premiumServices } from '../../data/services'
 
 export default function PremiumServices() {
+  const [index, setIndex] = useState(0)
   return (
-    <section className="relative overflow-hidden bg-ink py-28 text-cream md:py-36">
-      <div className="container-premium grid gap-16 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <div className="lg:col-span-5">
-          <SectionHeading
-            eyebrow="Premium Services"
-            title="Zusätzliche Pflegeleistungen für Ihre Textilien."
-            subtitle="Wir beraten Sie bei der Annahme zu Premium Finish, Handbügelservice und Imprägnierung. Welche Veredelung geeignet ist, hängt vom jeweiligen Textil ab."
-            light
-          />
-          <Reveal delay={0.2}>
-            <Link to="/kontakt" className="btn-gold mt-10 inline-flex">
-              Beratung anfragen
-            </Link>
+    <section className="section overflow-x-clip">
+      <div className="wrap grid-12 items-center gap-y-12">
+        <div className="col-span-12 lg:col-span-5">
+          <Reveal group>
+            <p className="label">Premium Services</p>
+            <h2 className="h-section mt-3">Zusätzliche Pflegeleistungen für Ihre Textilien.</h2>
+            <p className="lead mt-5 text-cream/85">Wir beraten Sie bei der Annahme zu Premium Finish, Handbügelservice und Imprägnierung. Welche Veredelung geeignet ist, hängt vom jeweiligen Textil ab.</p>
           </Reveal>
-        </div>
-
-        <div className="lg:col-span-7">
-          <div className="grid gap-5 sm:grid-cols-2">
+          {/* Alle drei Leistungen bleiben immer lesbar; die Auswahl dreht nur das Bild nach vorn */}
+          <ul className="mt-8 border-t border-cream/15">
             {premiumServices.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.08} className="aspect-[4/3]">
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-cream/10 bg-black">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-                  <div className="relative z-10 flex h-full flex-col justify-end p-6">
-                    <h3 className="font-display text-xl font-medium text-cream">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-cream/70">{item.description}</p>
-                    <p className="mt-4 text-sm font-medium uppercase tracking-wider2 text-gold-light">
-                      {(item.priceLines || [item.price]).map(price => (
-                        <span className="block" key={price}>{price}</span>
-                      ))}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
+              <li key={item.title} className={`relative border-b border-cream/15 py-4 transition-[padding] duration-ui ease-out ${i === index ? 'pl-5' : ''}`}>
+                <span aria-hidden="true" className={`absolute bottom-4 left-0 top-4 w-0.5 origin-top rounded-full bg-gold-light transition-transform duration-panel ease-out ${i === index ? 'scale-y-100' : 'scale-y-0'}`} />
+                <h3 className="h-item">
+                  <button type="button" className="min-h-11 text-left hover:text-gold-light" aria-pressed={i === index} onClick={() => setIndex(i)}>{item.title}</button>
+                </h3>
+                <p className="leading-relaxed text-cream/85">{item.description}</p>
+                <p className="num mt-1.5 font-medium text-gold-light">
+                  {(item.priceLines || [item.price]).map((price) => <span className="block" key={price}>{price}</span>)}
+                </p>
+              </li>
             ))}
-          </div>
+          </ul>
+          <Link to="/kontakt" className="btn btn-gold mt-8">Beratung anfragen</Link>
+        </div>
+        <div className="col-span-12 lg:col-span-7">
+          <DepthCarousel items={premiumServices} index={index} onIndex={setIndex} label="Premium Services im Bild" /><p className="text-center text-xs text-cream/70 mt-3">Illustrative Materialaufnahmen · Reinigung im Fachbetrieb.</p>
         </div>
       </div>
     </section>

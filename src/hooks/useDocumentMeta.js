@@ -22,6 +22,6 @@ export function useDocumentMeta(path) {
       document.head.appendChild(canonical)
     }
     canonical.href = url
-    document.querySelector('meta[name="robots"]')?.setAttribute('content', 'index, follow')
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', 'index, follow, max-image-preview:large')
   }, [path])
 }

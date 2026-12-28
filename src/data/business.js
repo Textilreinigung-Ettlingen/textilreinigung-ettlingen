@@ -35,6 +35,7 @@ export const specialOpeningHoursSpecification = holidayHours.map(({ date, opens,
   opens: opens || '00:00', closes: closes || '00:00',
 }))
 
+export const directionsHref = 'https://www.google.com/maps/dir/?api=1&destination=Durlacher%20Stra%C3%9Fe%2023%2C%2076275%20Ettlingen'
 export const telHref = `tel:${business.phone.replace(/\s+/g, '')}`
 export const whatsappHref = `https://wa.me/${business.whatsapp.replace(/[^\d]/g, '')}`
 export const mailHref = `mailto:${business.email}`

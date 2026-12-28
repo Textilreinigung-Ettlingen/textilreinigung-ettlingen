@@ -1,117 +1,73 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Reveal from '../ui/Reveal'
-import SectionHeading from '../ui/SectionHeading'
+import TiltPhoto from '../ui/TiltPhoto'
+import MiniCare from '../ui/MiniCare'
 
-const categories = [
-  {
-    title: 'Brautkleidreinigung',
-    description: 'Brautkleidreinigung und Beratung zur Pflege und Aufbewahrung.',
-    to: '/brautkleid',
-    span: 'lg:col-span-7 lg:row-span-2',
-    image: '/images/brautkleid.webp',
-    fit: 'contain',
-    alt: 'Brautkleid auf Schneiderpuppe',
-  },
-  {
-    title: 'Hemdenservice',
-    description: 'Hemdenservice mit Karten für Ihren Alltag, auf Bügel oder gelegt.',
-    to: '/hemdenservice',
-    span: 'lg:col-span-5',
-    image: '/images/hemdenservice.webp',
-    fit: 'cover',
-    alt: 'Frisch gebügelte Hemden auf Bügeln — Hemdenservice Textilreinigung Ettlingen',
-  },
-  {
-    title: 'Firmenkunden',
-    description: 'Textilpflege im abgestimmten Rhythmus Ihres Betriebs.',
-    to: '/firmenkunden',
-    span: 'lg:col-span-5',
-    image: '/images/firmenkunden.webp',
-    fit: 'cover',
-    alt: 'Gerollte Handtücher für Hotellerie und Gastronomie — Firmenkunden Textilreinigung Ettlingen',
-  },
-]
-
+// Drei Bereiche als Bildstrecke mit wechselnden Formaten. Der Text steht neben den Fotos, nie darauf.
 export default function CategoryTeasers() {
   return (
-    <section className="relative bg-ink py-28 text-cream md:py-36">
-      <div className="container-premium">
-        <SectionHeading
-          eyebrow="Im Detail"
-          title="Für jede Kategorie der richtige Anspruch."
-          subtitle="Drei Bereiche mit weiteren Informationen zu Pflege, Leistungen und Beratung."
-          light
-        />
+    <section className="section modern-category bg-ink-800">
+      <div className="wrap">
+        <Reveal group className="grid-12 gap-y-4">
+          <p className="label col-span-12">Im Detail</p>
+          <h2 className="h-section col-span-12 lg:col-span-7">Für jede Kategorie der richtige Anspruch.</h2>
+          <p className="lead col-span-12 self-end text-cream/85 lg:col-span-4 lg:col-start-9">Drei Bereiche mit weiteren Informationen zu Pflege, Leistungen und Beratung.</p>
+        </Reveal>
 
-        <div className="mt-16 grid gap-5 lg:grid-cols-12">
-          {categories.map((cat, i) => (
-            <Reveal key={cat.to} delay={i * 0.1} className={cat.span}>
-              <div className="group relative h-full overflow-hidden rounded-3xl border border-cream/10 bg-black">
-                <Link to={cat.to} className="relative block h-full min-h-[280px]">
-                  <div className="absolute inset-0">
-                    {cat.fit === 'contain' ? (
-                      <>
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(214,185,117,0.3)_0%,transparent_55%)]" />
-                        <div className="absolute inset-0 flex items-end justify-center overflow-hidden">
-                          <img
-                            src={cat.image}
-                            alt={cat.alt}
-                            loading="lazy"
-                            className="h-[105%] w-auto max-w-none object-contain object-bottom transition-transform duration-700 ease-premium group-hover:scale-105"
-                          />
-                        </div>
-                      </>
-                    ) : (
-                      <img
-                        src={cat.image}
-                        alt={cat.alt}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
-                      />
-                    )}
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-
-                  <div className="relative z-10 flex h-full min-h-[280px] flex-col justify-end p-8">
-                    <h3 className="font-display text-2xl font-medium text-cream md:text-3xl">
-                      {cat.title}
-                    </h3>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-cream/70">
-                      {cat.description}
-                    </p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-light">
-                      Entdecken
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                    </span>
-                  </div>
-                </Link>
-              </div>
-            </Reveal>
-          ))}
+        <div className="modern-category-grid grid-12 mt-12 gap-y-14 lg:mt-20">
+          <Teaser
+            className="col-span-12 lg:col-span-6 lg:row-span-2"
+            to="/brautkleid" title="Brautkleidreinigung" text="Brautkleidreinigung und Beratung zur Pflege und Aufbewahrung."
+            care="bridal-detail" image="/images/brautkleid.webp" alt="Brautkleid auf Schneiderpuppe" width="1100" height="1100"
+            frame="aspect-square lg:aspect-[5/6]" imageClass="object-[50%_100%]"
+          />
+          <Teaser
+            className="col-span-12 sm:col-span-7 lg:col-span-5 lg:col-start-8"
+            to="/hemdenservice" title="Hemdenservice" text="Hemdenservice mit Karten für Ihren Alltag, auf Bügel oder gelegt."
+            care="iron" image="/images/hemdenservice.webp" alt="Frisch gebügelte Hemden auf Bügeln — Hemdenservice Textilreinigung Ettlingen" width="1200" height="1800"
+            frame="aspect-[4/3]" imageClass="object-[50%_38%]"
+          />
+          <Teaser
+            className="col-span-12 sm:col-span-5 lg:col-span-4 lg:col-start-9"
+            to="/firmenkunden" title="Firmenkunden" text="Textilpflege im abgestimmten Rhythmus Ihres Betriebs."
+            care="linen" image="/images/firmenkunden.webp" alt="Gefaltete Handtücher für Hotellerie und Gastronomie — Firmenkunden Textilreinigung Ettlingen" width="1200" height="808"
+            frame="aspect-[4/3] sm:aspect-[5/4]"
+          />
         </div>
 
-        <Reveal delay={0.3} className="mt-6 flex flex-wrap gap-4">
-          <Link
-            to="/teppichreinigung"
-            className="flex-1 rounded-2xl border border-cream/10 px-6 py-5 text-sm font-medium text-cream/80 transition-colors hover:border-gold/40 hover:text-gold-light"
-          >
-            Teppichreinigung in Ettlingen
-          </Link>
-          <Link
-            to="/leistungen"
-            className="flex-1 rounded-2xl border border-cream/10 px-6 py-5 text-sm font-medium text-cream/80 transition-colors hover:border-gold/40 hover:text-gold-light"
-          >
-            Alle Leistungen im Überblick →
-          </Link>
-          <Link
-            to="/preise"
-            className="flex-1 rounded-2xl border border-cream/10 px-6 py-5 text-sm font-medium text-cream/80 transition-colors hover:border-gold/40 hover:text-gold-light"
-          >
-            Preisliste ansehen →
-          </Link>
-        </Reveal>
+        <ul className="group-fade mt-16 border-t border-cream/15">
+          {[
+            ['/teppichreinigung', 'Teppichreinigung in Ettlingen'],
+            ['/leistungen', 'Alle Leistungen im Überblick'],
+            ['/preise', 'Preisliste ansehen'],
+          ].map(([to, label]) => (
+            <li key={to} className="border-b border-cream/15">
+              <Link to={to} className="group flex min-h-16 items-center justify-between gap-4 font-display text-xl font-medium hover:text-gold-light md:min-h-20 md:text-2xl">
+                {label}
+                <ArrowRight className="h-5 w-5 shrink-0 text-gold-light transition-transform duration-ui ease-out group-hover:translate-x-1.5" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
+  )
+}
+
+function Teaser({ to, title, text, image, alt, width, height, frame, imageClass = '', className, care }) {
+  return (
+    <Reveal className={`modern-category-item ${className}`}>
+      <Link to={to} className="modern-category-link group block rounded-panel">
+        <TiltPhoto>
+          <div className={`modern-category-photo photo bg-black ${frame}`}>
+            <img data-care-photo="true" src={image} srcSet={`${image.replace(/\.webp$/,'-480.webp')} 480w, ${image.replace(/\.webp$/,'-800.webp')} 800w, ${image} ${width}w`} sizes="(min-width:1024px) 600px, (min-width:640px) 50vw, calc(100vw - 40px)" fetchpriority="low" alt={alt} width={width} height={height} loading="lazy" decoding="async" className={imageClass} />{care&&<MiniCare kind={care}/>}
+          </div>
+        </TiltPhoto>
+        <div className="modern-category-copy"><h3 className="h-item mt-5 group-hover:text-gold-light">{title}</h3>
+        <p className="mt-1.5 max-w-md leading-relaxed text-cream/85">{text}</p>
+        <span className="link mt-2 inline-flex min-h-11 items-center">Entdecken <ArrowRight size={14} className="ml-2" aria-hidden="true"/></span></div>
+      </Link>
+    </Reveal>
   )
 }

@@ -1,29 +1,42 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, Phone, Clock } from 'lucide-react'
+import { Clock, Menu, Phone, X } from 'lucide-react'
 import Logo from '../ui/Logo'
+import OpenStatus from '../ui/OpenStatus'
+import ThemeSwitch from '../ui/ThemeSwitch'
+import { HeartIcon } from '../ui/Heart'
+import { openPanel, useMerkliste } from '../../lib/merkliste'
+import { reducedMotion } from '../../lib/prefs'
 import { navLinks } from '../../data/nav'
 import { business, telHref, temporaryClosure, isTemporaryClosureActive } from '../../data/business'
 
 const NOTICE_DISMISS_KEY = 'te-mittagspause-notice-dismissed'
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [menuMounted, setMenuMounted] = useState(false)
   const [noticeDismissed, setNoticeDismissed] = useState(true)
-  const [headerHeight, setHeaderHeight] = useState(0)
   const headerRef = useRef(null)
   const menuButtonRef = useRef(null)
+  const sheetRef = useRef(null)
+
+  // Einblenden erst nach dem Einhängen, Aushängen erst nach dem Ausblenden
+  useEffect(() => {
+    if (menuOpen) { setMenuMounted(true); return undefined }
+    const timer = window.setTimeout(() => setMenuMounted(false), reducedMotion() ? 0 : 420)
+    return () => window.clearTimeout(timer)
+  }, [menuOpen])
 
   useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 48)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    if (!menuMounted || !menuOpen) return undefined
+    const sheet = sheetRef.current
+    const button = menuButtonRef.current.getBoundingClientRect()
+    const box = sheet.getBoundingClientRect()
+    sheet.style.setProperty('--ox', `${button.left + button.width / 2 - box.left}px`)
+    sheet.style.setProperty('--oy', `${button.top + button.height / 2 - box.top}px`)
+    const frame = requestAnimationFrame(() => { sheet.dataset.open = 'true' })
+    return () => { cancelAnimationFrame(frame); sheet.dataset.open = 'false' }
+  }, [menuMounted, menuOpen])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -32,7 +45,7 @@ export default function Header() {
     const root = document.documentElement
     const previousOverflow = root.style.overflow
     root.style.overflow = 'hidden'
-    const desktop = window.matchMedia('(min-width: 1440px)')
+    const desktop = window.matchMedia('(min-width: 1024px)')
 
     // The full-screen menu obscures the page. Keep those siblings out of
     // both the accessibility tree and the keyboard tab order while open.
@@ -100,162 +113,108 @@ export default function Header() {
 
   const showNotice = isTemporaryClosureActive() && !noticeDismissed
 
-  useEffect(() => {
-    function measure() {
-      if (headerRef.current) setHeaderHeight(headerRef.current.offsetHeight)
-    }
-    measure()
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
-    if (headerRef.current) observer?.observe(headerRef.current)
-    window.addEventListener('resize', measure)
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener('resize', measure)
-    }
-  }, [showNotice])
-
   return (
-    <header
-      ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-premium ${
-        scrolled ? 'bg-ink/90 shadow-soft backdrop-blur-md' : 'bg-transparent'
-      }`}
-    >
-      <AnimatePresence initial={false}>
-        {showNotice && (
-          <motion.div
-            initial={{ opacity: 0, y: -18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -18 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden border-b border-ink/10 bg-gold-gradient text-ink shadow-[0_2px_16px_rgba(0,0,0,0.18)]"
-          >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_-20%,rgba(255,255,255,0.35),transparent_55%)]" />
-            <div className="container-premium relative flex flex-col items-center gap-x-3 gap-y-1.5 py-3 pr-9 text-center sm:flex-row sm:justify-center sm:py-2.5">
-              <span className="inline-flex items-center gap-2 whitespace-nowrap font-display text-[13px] font-semibold tracking-wide sm:text-sm">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-ink" />
-                </span>
-                <Clock className="h-4 w-4 shrink-0" strokeWidth={2} />
-                {temporaryClosure.bannerHeadline}
-              </span>
+    <header ref={headerRef} className="modern-masthead on-stage fixed inset-x-0 top-0 z-50 border-b border-cream/10 bg-night">
+      {showNotice && (
+        <div className="relative bg-gold-gradient text-night">
+          <div className="wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 pr-14 text-center text-sm">
+            <span className="inline-flex items-center gap-2 font-display font-semibold">
+              <Clock className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              {temporaryClosure.bannerHeadline}
+            </span>
+            <span className="num font-medium">{temporaryClosure.rangeLabel}</span>
+            <span className="num">Mo – Fr {temporaryClosure.weekdayHoursShort}</span>
+          </div>
+          <button type="button" onClick={dismissNotice} aria-label="Hinweis schließen" className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full">
+            <X className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
-              <span className="hidden h-3.5 w-px shrink-0 bg-ink/25 sm:block" />
+      <div className="masthead-status hidden border-b border-cream/10 lg:block">
+        <div className="wrap flex h-10 items-center justify-between gap-6 text-[0.8125rem] text-cream/85">
+          <Link to="/kontakt" className="inline-flex min-h-9 items-center hover:text-gold-light"><OpenStatus /></Link>
+          <div className="flex items-center gap-6">
+            <MerklisteButton label />
+            <a href={telHref} className="num inline-flex min-h-9 items-center gap-2 font-medium text-cream hover:text-gold-light">
+              <Phone className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+              {business.phoneDisplay}
+            </a>
+            <ThemeSwitch />
+          </div>
+        </div>
+      </div>
 
-              <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-                <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide sm:text-xs">
-                  {temporaryClosure.rangeLabel}
-                </span>
-                <span className="text-[11px] font-medium text-ink/90 sm:text-xs">
-                  Mo – Fr {temporaryClosure.weekdayHoursShort}
-                </span>
-              </span>
-
-              <button
-                type="button"
-                onClick={dismissNotice}
-                aria-label="Hinweis schließen"
-                className="absolute right-3 top-3 rounded-full p-1 text-ink/60 transition-colors hover:bg-ink/10 hover:text-ink sm:right-4 sm:top-1/2 sm:-translate-y-1/2"
-              >
-                <X className="h-4 w-4" strokeWidth={2} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <div className="container-premium flex h-20 items-center justify-between gap-5 md:h-24 min-[1440px]:max-w-[1536px] min-[1440px]:px-10">
-        <Link
-          to="/"
-          onClick={() => setMenuOpen(false)}
-          className="relative z-10 shrink-0"
-          aria-label="Textilreinigung Ettlingen — Startseite"
-        >
-          <Logo className={scrolled || menuOpen ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'} />
+      <div className="masthead-nav wrap flex h-[4.5rem] items-center justify-between gap-4">
+        <Link to="/" onClick={() => setMenuOpen(false)} className="relative z-10 shrink-0" aria-label="Textilreinigung Ettlingen — Startseite">
+          <Logo className="!h-11 lg:!h-12" />
         </Link>
 
-        <nav className="hidden shrink-0 items-center gap-4 min-[1440px]:flex 2xl:gap-5">
+        <nav aria-label="Hauptnavigation" className="group-fade hidden items-center gap-3 lg:flex xl:gap-5 2xl:gap-7">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
-              className={({ isActive }) =>
-                `text-sm font-medium tracking-wide text-cream/85 transition-colors duration-300 hover:text-gold-light ${
-                  isActive ? '!text-gold-light' : ''
-                }`
-              }
+              className={({ isActive }) => `relative inline-flex min-h-11 items-center whitespace-nowrap text-[0.8125rem] font-medium xl:text-[0.9375rem] ${isActive ? 'text-gold-light after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-gold-light' : 'text-cream'}`}
             >
               {link.label}
             </NavLink>
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-4 min-[1440px]:flex">
-          <a href={telHref} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-cream">
-            <Phone className="h-4 w-4" strokeWidth={2} />
-            {business.phoneDisplay}
-          </a>
-          <Link to="/kontakt" className="btn-gold whitespace-nowrap !px-5 !py-3 text-xs">
-            Kontakt aufnehmen
-          </Link>
-        </div>
+        <Link to="/kontakt" className="masthead-contact btn btn-gold hidden !min-h-11 !px-4 !text-[0.8125rem] lg:inline-flex xl:!px-6 xl:!text-[0.9375rem]">
+          Kontakt aufnehmen
+        </Link>
 
-        <button
-          type="button"
-          aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
-          aria-expanded={menuOpen}
-          aria-controls={menuOpen ? 'mobile-navigation' : undefined}
-          ref={menuButtonRef}
-          onClick={() => setMenuOpen((v) => !v)}
-          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors min-[1440px]:hidden"
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-1.5 lg:hidden">
+          {!menuOpen && <MerklisteButton />}
+          <button
+            type="button"
+            aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
+            aria-expanded={menuOpen}
+            aria-controls={menuMounted ? 'mobile-navigation' : undefined}
+            ref={menuButtonRef}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="icon-btn relative z-10 border border-cream/30"
+          >
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            id="mobile-navigation"
-            data-lenis-prevent
-            style={{ height: `calc(100dvh - ${headerHeight || 80}px)` }}
-            className="absolute inset-x-0 top-full z-40 h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain bg-ink [touch-action:pan-y] min-[1440px]:hidden"
-          >
-            <div className="container-premium flex min-h-full flex-col justify-between gap-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-10">
-              <nav className="flex shrink-0 flex-col gap-1 sm:gap-2">
-                {navLinks.map((link, i) => (
-                  <motion.div
-                    key={link.to}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * i, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <Link
-                      to={link.to}
-                      onClick={() => setMenuOpen(false)}
-                      className="block border-b border-cream/10 py-3 font-display text-2xl font-medium text-cream sm:py-4 sm:text-3xl"
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </nav>
-              <div className="flex shrink-0 flex-col gap-4">
-                <a href={telHref} className="btn-primary w-full">
-                  <Phone className="h-4 w-4" /> {business.phoneDisplay}
-                </a>
-                <p className="text-center text-sm text-cream/70">
-                  {business.street}, {business.zip} {business.city}
-                </p>
+      {menuMounted && (
+        <div ref={sheetRef} id="mobile-navigation" className="menu-sheet absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-night lg:hidden">
+          <div className="wrap flex min-h-full flex-col justify-between gap-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
+            <nav aria-label="Hauptnavigation" className="flex flex-col">
+              {navLinks.map((link) => (
+                <NavLink key={link.to} to={link.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `flex min-h-12 items-center border-b border-cream/10 font-display text-[1.375rem] font-medium sm:min-h-16 sm:text-3xl ${isActive ? 'text-gold-light' : 'text-cream'}`}>
+                  {link.label}
+                </NavLink>
+              ))}
+            </nav>
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-[0.9375rem]">
+                <OpenStatus />
+                <ThemeSwitch />
               </div>
+              <a href={telHref} className="btn btn-gold num w-full"><Phone className="h-4 w-4" aria-hidden="true" /> {business.phoneDisplay}</a>
+              <p className="text-center text-[0.9375rem] text-cream/80">{business.street}, {business.zip} {business.city}</p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
+  )
+}
+
+function MerklisteButton({ label = false }) {
+  const count = useMerkliste().length
+  const name = count ? `Merkliste öffnen, ${count} ${count === 1 ? 'Eintrag' : 'Einträge'}` : 'Merkliste öffnen'
+  return (
+    <button type="button" onClick={openPanel} aria-label={name} aria-haspopup="dialog" className={label ? 'inline-flex min-h-9 items-center gap-2 font-medium text-cream hover:text-gold-light' : 'icon-btn relative'}>
+      <span data-full={count > 0} className="merk-heart"><HeartIcon className={label ? 'h-4 w-4' : 'h-5 w-5'} /></span>
+      {label && 'Merkliste'}
+      {count > 0 && <span className={`num grid h-5 min-w-5 place-items-center rounded-full bg-brass px-1 text-xs font-semibold text-night ${label ? '' : 'absolute -right-0.5 top-0'}`}>{count}</span>}
+    </button>
   )
 }
