@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import Header from './components/layout/Header'
 
 import Footer from './components/layout/Footer'
+import LocalGuidance from './components/sections/LocalGuidance'
 import StickyMobileCTA from './components/layout/StickyMobileCTA'
 import ScrollToTop from './components/layout/ScrollToTop'
 import Panel from './components/merkliste/Panel'
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/versicherungsschaeden" element={<Versicherungsschaeden />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <LocalGuidance />
       </main>
       <Footer />
       <StickyMobileCTA />

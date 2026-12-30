@@ -6,6 +6,8 @@ export default function NotFound() {
   useEffect(() => {
     document.title = 'Seite nicht gefunden | Textilreinigung Ettlingen'
     document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, follow')
+    document.querySelector('link[rel="canonical"]')?.remove()
+    document.querySelector('script[type="application/ld+json"]')?.remove()
   }, [])
   return (
     <section className="wrap grid-12 min-h-[calc(100svh-var(--head)-6rem)] items-center gap-y-10 py-16">

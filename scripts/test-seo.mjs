@@ -6,6 +6,9 @@ import { holidayHours, holidayNoticeEnds } from '../src/data/business.js'
 import { premiumPricing, pricingCategories } from '../src/data/pricing.js'
 import { premiumServices, insuranceServiceCopy } from '../src/data/services.js'
 import { faqs } from '../src/data/faq.js'
+import { routeSchema } from '../src/data/schema.js'
+import { localGuidance, sourceLinks } from '../src/data/localGuidance.js'
+import { business } from '../src/data/business.js'
 const seasonCases = [
   ['2026-11-24T23:59:59+01:00', null],
   ['2026-11-25T00:00:00+01:00', 'christmas'],
@@ -104,6 +107,10 @@ for (const [path,meta] of Object.entries(routeMeta)) {
     assert(mainContent.includes(`href="${link}"`), `Missing contextual link ${path} -> ${link}`)
     assert(Object.hasOwn(routeMeta, link), `Unknown linked route ${link}`)
   }
+  const guide = localGuidance[path]
+  assert(guide && mainContent.includes(guide.heading), 'Visible direct-answer passage missing: ' + path)
+  for(const [to,label] of guide.links) { assert(Object.hasOwn(routeMeta,to)); assert(mainContent.includes('href="'+to+'"') && mainContent.includes(label), 'Missing descriptive related link: ' + to) }
+  if(guide.source) assert(mainContent.includes('href="'+sourceLinks[guide.source].url+'"'), 'Practical external source missing')
   assert(html.includes('href="/fonts/fonts.css"') && !/fonts\.(?:googleapis|gstatic)\.com/.test(html))
   assert(!html.includes('<div id="root"></div>'))
   assert(!/style="[^"]*opacity:0(?:;|")/.test(html),'Invisible static content')
@@ -125,7 +132,33 @@ for (const [path,meta] of Object.entries(routeMeta)) {
     const parsed = JSON.parse(data[1]);
     const localBusiness = parsed['@graph'].find(item => item['@type'] === 'DryCleaningOrLaundry')
     const websites = parsed['@graph'].filter(item => item['@type'] === 'WebSite')
-    assert.deepEqual(websites, path === '/' ? [{ '@type': 'WebSite', name: localBusiness.name, url: SITE_URL + '/' }] : [])
+    assert.equal(websites.length, path === '/' ? 1 : 0)
+    assert.deepEqual(parsed, routeSchema(path), 'Same shared schema builder in prerender and client navigation')
+    if (path === '/') assert.equal(websites[0]['@id'], SITE_URL + '/#website')
+    assert.equal(localBusiness['@id'], SITE_URL + '/#business')
+    assert.equal(localBusiness.name, business.name); assert.equal(localBusiness.telephone, business.phone)
+    assert.equal(localBusiness.address.streetAddress, business.street)
+    assert.equal(localBusiness.address.postalCode, business.zip)
+    assert.equal(localBusiness.address.addressLocality, business.city)
+    assert.equal(localBusiness.address.addressCountry, 'DE')
+    assert.equal(localBusiness.telephone, '+49 7243 3644717')
+    assert.equal(localBusiness.sameAs[0], 'https://maps.google.com/maps?cid=15111201641179252062')
+    assert.equal(localBusiness.hasMap, localBusiness.sameAs[0])
+    assert(!JSON.stringify(parsed).includes('aggregateRating'), 'No self-serving rating markup')
+    const page = parsed['@graph'].find(item => ['WebPage','ContactPage','CollectionPage'].includes(item['@type']))
+    assert.equal(page.url, SITE_URL + path); assert.equal(page.name, meta.title)
+    assert.equal(page.about['@id'], localBusiness['@id'])
+    assert.equal(page.isPartOf['@id'], SITE_URL + '/#website')
+    assert(localBusiness.hasOfferCatalog.itemListElement.every(offer => offer.itemOffered.provider['@id'] === localBusiness['@id'] && offer.itemOffered.url.startsWith(SITE_URL + '/')))
+    assert.equal(mainContent.includes('aria-label="Brotkrumennavigation"'), path !== '/')
+    if (path !== '/') {
+      const crumbs = parsed['@graph'].find(item => item['@type'] === 'BreadcrumbList')
+      assert.equal(page.breadcrumb['@id'],crumbs['@id'])
+      assert.deepEqual(crumbs.itemListElement.map(item => [item.position,item.name,item.item]), [[1,'Startseite',SITE_URL+'/'],[2,localGuidance[path].short,SITE_URL+path]])
+      assert(mainContent.includes(localGuidance[path].short))
+    }
+    const ids = new Set([localBusiness['@id'],localBusiness.hasOfferCatalog['@id'],...localBusiness.hasOfferCatalog.itemListElement.map(offer => offer.itemOffered['@id'])])
+    if(page.mainEntity) assert(ids.has(page.mainEntity['@id']), 'Dangling mainEntity reference')
 
     assert.deepEqual(localBusiness.specialOpeningHoursSpecification.map(day => [day.validFrom, day.opens, day.closes]), expectedHolidayHours)
     assert(localBusiness.specialOpeningHoursSpecification.every(day => day.validFrom === day.validThrough))
@@ -155,6 +188,13 @@ for (const [path,meta] of Object.entries(routeMeta)) {
     assert(!mainContent.includes('Ab Montag, 4. Januar 2027'))
   }
   if (path === '/kontakt') {
+    for (const name of ['Kernstadt','Ettlingen-West','Ettlingenweier','Bruchhausen','Oberweier','Spessart','Rüppurr','Weiherfeld-Dammerstock','Dammerstocksiedlung','Grünwettersbach','Wolfartsweier','Busenbach','Neurod']) {
+      assert(mainContent.includes(name), 'Regional orientation missing: ' + name)
+    }
+    assert(!mainContent.includes('Verwaltungsgrenzen am Kartenrand anzeigen') && mainContent.includes('5 km Luftlinie'))
+    assert(mainContent.includes('Ortskarte zur Anfahrt'))
+    assert(mainContent.includes('Aus Rüppurr (Ostendorfplatz) verkehren die Stadtbahnlinien S1/S11 Richtung Ettlingen; Haltestellen dort sind unter anderem Erbprinz/Schloss und Ettlingen Stadt.'))
+    assert(mainContent.includes('href="https://www.kvv.de/fahrplan/fahrplanauskunft.html"'))
     assert(html.includes('for="contact-name"') && html.includes('id="contact-name"') && html.toLowerCase().includes('autocomplete="name"'))
     assert(html.includes('for="contact-message"') && html.includes('id="contact-message"'))
   }
@@ -170,6 +210,6 @@ const fontPaths = [...new Set([...fontCss.matchAll(/url\((\/fonts\/[^)]+\.woff2)
 assert.equal(fontPaths.length,13)
 for (const fontPath of fontPaths) { const font = await readFile('dist'+fontPath); assert.equal(font.subarray(0,4).toString(),'wOF2') }
 for (const license of ['fraunces-OFL.txt','inter-OFL.txt']) assert((await readFile('dist/fonts/'+license,'utf8')).includes('SIL OPEN FONT LICENSE'))
-const missing=await readFile('dist/404.html','utf8'); assert(missing.includes('noindex, follow') && missing.includes('Seite nicht gefunden') && !missing.includes('rel="canonical"'))
+const missing=await readFile('dist/404.html','utf8'); assert(missing.includes('noindex, follow') && missing.includes('Seite nicht gefunden') && !missing.includes('rel="canonical"') && !missing.includes('application/ld+json'))
 for(const file of ['impressum.html','datenschutz.html','agb.html','google9b2d521d5356f497.html']) await access('dist/'+file)
 console.log('PASS 404 + legal pages + verification file')

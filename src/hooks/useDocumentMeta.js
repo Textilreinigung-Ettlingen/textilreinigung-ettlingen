@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { SITE_URL, routeMeta } from '../data/seo'
+import { routeSchema } from '../data/schema'
 
 export function useDocumentMeta(path) {
   useEffect(() => {
@@ -22,6 +23,13 @@ export function useDocumentMeta(path) {
       document.head.appendChild(canonical)
     }
     canonical.href = url
+    let schema = document.querySelector('script[type="application/ld+json"]')
+    if (!schema) {
+      schema = document.createElement('script')
+      schema.type = 'application/ld+json'
+      document.head.appendChild(schema)
+    }
+    schema.textContent = JSON.stringify(routeSchema(path))
     document.querySelector('meta[name="robots"]')?.setAttribute('content', 'index, follow, max-image-preview:large')
   }, [path])
 }
